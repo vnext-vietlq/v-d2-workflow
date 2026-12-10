@@ -47,6 +47,8 @@ You MUST complete each phase before proceeding to the next.
 
 ### Phase 1: Root Cause Investigation
 
+When the project has a design owner (see `superpowers:using-superpowers`) and the bug is in screen or common behavior, run its before-code design discovery and compare the baseline with approved requirements and observed code. Record affected business sections and consumers. A bug is an observed discrepancy; never change the expected design to make faulty code correct.
+
 **BEFORE attempting ANY fix:**
 
 1. **Read Error Messages Carefully**
@@ -186,6 +188,7 @@ You MUST complete each phase before proceeding to the next.
    - Test passes now?
    - No other tests broken?
    - Issue actually resolved?
+   - When the bug touches a screen, or common code with a screen consumer, and the project has a design owner: run its after-code doc-sync on final source and affected screens, including images; report its completion status.
    - Use the `superpowers:verification-before-completion` skill before claiming success
 
 4. **If Fix Doesn't Work**

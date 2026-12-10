@@ -31,6 +31,15 @@ Subagent (general-purpose):
 
     ## Your Job
 
+    If the project has a design owner and the task touches a screen or common
+    code with screen consumers, read the task's screen IDs, design paths,
+    affected business sections and design writer assignment. Run the design
+    owner's discovery before code and its doc-sync after final implementation
+    and every feedback fix. If you cannot write the design, return the exact
+    section delta and pending status to the controller; do not create another
+    baseline. Skip this design gate when the project has no design owner or the
+    work does not touch screens.
+
     Once you're clear on requirements:
     1. Implement exactly what the task specifies
     2. Write tests (following TDD if task says to)
@@ -134,6 +143,10 @@ Subagent (general-purpose):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
     - Files changed
+    - Design doc-sync status and evidence (only with a design owner and screen
+      work): IDs, sections, common consumers, image status; pending deltas if
+      the controller owns the write. Do not report DONE while affected design is
+      missing or stale or the owner's core consistency gate fails.
     - Self-review findings (if any)
     - Any issues or concerns
 

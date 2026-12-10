@@ -10,6 +10,13 @@ partner wants, and that belief is usually thinner than it feels. This
 skill is for finding out what they actually want, and why, before
 anything gets built.
 
+When the project has a design owner (see `superpowers:using-superpowers`)
+and the work touches screens or shared behavior that affects screens, first
+run its design discovery: read the baseline, resolve the screen ID and
+record the affected business sections before proposing changes. Both small
+and architectural work use that owner's durable design and doc-sync gates;
+the proposal in chat describes the delta, not a second screen baseline.
+
 People often haven't finished working out what they want. Good questions
 help them think it through. When you understand the why, you make the
 hundred decisions they never mention the way they would have made them.
@@ -242,10 +249,16 @@ For a small change, the short design covers the same points in a line
 or two each and goes straight to your human partner, without the
 builder check.
 
-**Where it goes:** in a software repo,
-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
-Otherwise, pick a sensible place and say where. Your human partner's
-preferences override both.
+**Where it goes:** in a software repo, first follow the project's own
+documentation layout from its instructions: reuse an existing document
+that owns the scope (for screens, the design owner's screen file, keeping
+the current baseline and the proposed delta distinct), and use a scoped
+spec file (for example `docs/specs/<scope>.md`) only for a distinct
+decision no existing document owns. Do not require a separate spec when
+a plan already covers the change. Without a project layout, use
+`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`. Otherwise, pick a
+sensible place and say where. Stage or commit only within the Git scope
+your human partner authorized. Their preferences override all of this.
 
 **Builder check** (for a project): dispatch a fresh subagent with
 `builder-check-prompt.md` in this directory. When you tell your human

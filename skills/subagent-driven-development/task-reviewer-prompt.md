@@ -31,6 +31,15 @@ Subagent (general-purpose):
 
     ## Diff Under Review
 
+    **Screen designs (only with a project design owner and screen work):** [SCREEN_IDS_PATHS_SECTIONS_AND_SNAPSHOT]
+    When the task touches a screen or common code with screen consumers, apply
+    the design owner's review gate. Read full affected business sections at the
+    code snapshot as a named consistency risk, even if unchanged in the diff.
+    Compare requirement ↔ code ↔ design, including mappings, actions,
+    frontend/backend validation, consumers and design image status. Missing
+    design or snapshot access is a coverage gap; do not substitute worktree docs
+    or edit them to erase a finding. This check is within this task's scope.
+
     **Base:** [BASE_SHA]
     **Head:** [HEAD_SHA]
     **Diff file:** [DIFF_FILE]

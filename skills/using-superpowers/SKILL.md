@@ -25,6 +25,10 @@ Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it h
 
 ## Skill Priority
 
+**Project design owner.** Some projects ship a design owner: a project skill that holds screen designs and their sync rules, for example `fe-project-conventions` with `references/detail-design.md`. When the project has one, route screen code, and common changes that affect screens, to it before coding. Its discovery and final doc-sync apply even when planning is skipped; keep its completion evidence through implementation, review and finishing. Other skills here call it "the project design owner"; when the project has none, those steps do not apply.
+
+**Project domain and quality skills.** Projects may also ship domain owner skills (for example `fe-*` for frontend, `be-*` for backend) and quality gates (for example `fe-quality-gate`, `be-quality-gate`). Where skills here say "the project's quality gate" or "domain owner skills", load the ones the project has for the files the change touches; when it has none, use the commands in the project's instructions.
+
 When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
 
 - "Let's build X" → superpowers:brainstorming first, then implementation skills.

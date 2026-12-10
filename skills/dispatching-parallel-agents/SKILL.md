@@ -48,6 +48,8 @@ digraph when_to_use {
 
 ### 1. Identify Independent Domains
 
+When the project has a design owner (see `superpowers:using-superpowers`), apply its shared-edit rule: tasks touching the same screen ID share a design file even if their code files differ. Assign one design writer or serialize patches; briefs carry IDs, paths, headings and expected deltas. Never allocate another ID to avoid a writing conflict.
+
 Group failures by what's broken:
 - File A tests: Tool approval flow
 - File B tests: Batch completion behavior
@@ -83,6 +85,7 @@ When agents return:
 - Verify fixes don't conflict
 - Run full test suite
 - Integrate all changes
+- With a project design owner: reread and merge shared design sections, review combined behavior and consumer coverage, and for screen or common work run the owner's final doc-sync. Each task's earlier result is not enough for conflicting or behavior-changing integration.
 
 ## Agent Prompt Structure
 

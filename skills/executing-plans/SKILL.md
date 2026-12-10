@@ -107,10 +107,11 @@ digraph process {
 
 ## Setup
 
-Ensure the work happens in an isolated workspace: use
-superpowers:using-git-worktrees to create one or verify the existing one.
-Never start implementation on a main/master branch without your human
-partner's explicit consent.
+Work in the current checkout on the current branch, following the
+project's branch policy (superpowers:using-git-branches). Use another
+branch, or an isolated worktree (superpowers:using-git-worktrees), only
+when your human partner or the project's instructions ask for one, and ask
+before creating either.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks whose commits already exist — the same
@@ -184,6 +185,14 @@ never in a call of its own.
 
 ### 2. Work the steps
 
+When the project has a design owner (see superpowers:using-superpowers)
+and the task touches a screen or common code with screen consumers: before
+the first step, read the affected designs and run its before-code
+discovery, carrying IDs, business sections and deltas from the brief; after
+the last step, run its after-code doc-sync on final source, including common
+consumers and images, and record its status in the ledger. Repeat the
+doc-sync after feedback or when you revisit the task.
+
 The plan's steps are already in RED-GREEN order; follow them in that
 order under superpowers:test-driven-development, loaded at setup. A test
 step's code is written first and run first. Watching it fail is a step,
@@ -217,6 +226,8 @@ in this session — not inferred from the diff looking right:
   it writes the command and result into the ledger line.
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
+- With a project design owner and a screen or common-consumer task: its
+  after-code doc-sync ran on final source and its status is in the ledger.
 
 **REQUIRED SUB-SKILL:** superpowers:verification-before-completion governs
 the claim. If any item is missing, the task is not complete: finish it.
