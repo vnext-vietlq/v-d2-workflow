@@ -617,7 +617,7 @@ def create_issue(client: Client, project: dict, args, result: dict) -> None:
     @purpose Post the approved subject/description once; never retry or resend.
     @param client Instance-bound transport.
     @param project Verified configured project.
-    @param args Parsed subject, description file, tracker, optional priority and receipt.
+    @param args Parsed subject, description file, tracker, optional priority/assignee/parent and receipt.
     @param result Output envelope updated even when post-send persistence fails.
     @throws VGateError Before sending on local errors, or after a rejected/unknown write.
     """
@@ -629,6 +629,8 @@ def create_issue(client: Client, project: dict, args, result: dict) -> None:
         fields['priority_id'] = positive(args.priority_id)
     if args.assigned_to_id is not None:
         fields['assigned_to_id'] = positive(args.assigned_to_id)
+    if args.parent_issue_id is not None:
+        fields['parent_issue_id'] = positive(args.parent_issue_id)
     receipt_path = external_path(args.receipt)
     lock = external_path(str(receipt_path) + '.lock')
     body_path = Path(args.description_file).absolute()
@@ -898,6 +900,7 @@ def build_parser() -> Parser:
     create.add_argument('--tracker-id', type=int)
     create.add_argument('--priority-id', type=int)
     create.add_argument('--assigned-to-id', type=int)
+    create.add_argument('--parent-issue-id', type=int)
     create.add_argument('--receipt')
     for name in ('context', 'read-resource', 'publish-comment'):
         command = commands.add_parser(name, add_help=False, parents=[common])
@@ -935,7 +938,7 @@ def main(argv: list[str] | None = None) -> int:
                 'publish-comment [ID|URL] --reconcile --receipt ABSOLUTE',
                 'time activities', 'time list ID|URL',
                 'close-issue ID|URL --hours H --activity-id N --mr-url URL [--spent-on YYYY-MM-DD --time-comment TEXT --status-id N --done-ratio 0..100] --receipt ABSOLUTE',
-                'create-issue --subject TEXT --description-file PATH --tracker-id N [--priority-id N] [--assigned-to-id N] --receipt ABSOLUTE'],
+                'create-issue --subject TEXT --description-file PATH --tracker-id N [--priority-id N] [--assigned-to-id N] [--parent-issue-id N] --receipt ABSOLUTE'],
                 'configuration': 'REDMINE_URL, REDMINE_TOKEN, REDMINE_PROJECT as a complete process group; otherwise --env-file ABSOLUTE outside projects'}
         else:
             result['operation'] = ' '.join(filter(None, (args.command, getattr(args, 'operation', None))))
