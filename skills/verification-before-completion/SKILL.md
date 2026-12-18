@@ -5,6 +5,8 @@ description: Use when about to claim work is complete, fixed, or passing, before
 
 # Verification Before Completion
 
+For impacted API or QA work apply the [documentation handoff](../using-superpowers/references/documentation.md). Report contract gaps and pending retests separately from passing developer checks.
+
 ## Overview
 
 **Core principle:** Evidence before claims, always.

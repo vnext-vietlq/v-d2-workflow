@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 import uuid
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
 import forge_transport as _transport
@@ -318,7 +318,8 @@ def _scope_paths(scope):
         if (not isinstance(value, str) or not value or '\x00' in value or value.startswith(('/', '\\', '-', ':'))
                 or re.match(r'^[A-Za-z]:', value) or '..' in value.replace('\\', '/').split('/')):
             raise ForgeError('INVALID_INPUT', 'Scope paths must stay inside the repository.')
-        result.append(value.replace('\\', '/').rstrip('/'))
+        # Git reports repository-relative names without leading ./ or repeated separators.
+        result.append(str(PurePosixPath(value.replace('\\', '/'))))
     return result
 
 
@@ -445,7 +446,7 @@ def collect_local_context(mode, repo, cwd, base=None, head='HEAD', scope=None, c
     else:
         revision['base_sha'] = head_sha
         compare = ['--cached', head_sha] if mode == 'staged' else [head_sha]
-    diff_options = ['--no-optional-locks', 'diff', '--no-ext-diff', '--no-textconv', '--find-renames']
+    diff_options = ['--no-optional-locks', '--literal-pathspecs', 'diff', '--no-ext-diff', '--no-textconv', '--find-renames']
     initial_diff = git(diff_options + ['--unified=3'] + compare + ['--'] + scope, root)
     names = git(diff_options + ['--name-status', '-z'] + compare + ['--'], root).split('\x00')
     files, missing, reasons = [], [], []

@@ -5,6 +5,10 @@ description: Use when encountering any bug, test failure, or unexpected behavior
 
 # Systematic Debugging
 
+For a reported QA defect, use `qa-bug-report` to locate prior evidence. Check screen and API expectations before diagnosis. Preserve the original report during investigation.
+
+Continue debugging when expected behavior is settled. If requirements conflict or the fix needs a new business decision, use [design discovery](../using-superpowers/references/design-discovery.md) and take only that decision to brainstorming.
+
 ## Overview
 
 **Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.

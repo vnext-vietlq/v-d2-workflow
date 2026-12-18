@@ -249,7 +249,7 @@ class Client:
         if path == '/issues.json':
             allowed = {'offset', 'limit', 'project_id', 'subproject_id', 'status_id'}
         if path == '/time_entries.json':
-            allowed = {'issue_id', 'limit'}
+            allowed = {'issue_id', 'limit', 'offset'}
         if re.fullmatch(r'/issues/[1-9][0-9]*\.json', path) or re.fullmatch(r'/projects/[A-Za-z0-9_-]+\.json', path):
             allowed = {'include'}
         if query and not set(query).issubset(allowed):
@@ -611,6 +611,13 @@ def publish(client: Client, project: dict, iid: int, body_file: str, receipt_fil
         lock.unlink(missing_ok=True)
 
 
+def project_members(client: Client, project: dict) -> tuple[list, dict]:
+    """Return visible user memberships and the coverage of the project lookup."""
+    items, coverage = collect(client, f'/projects/{project["id"]}/memberships.json', 'memberships',
+                              {'limit': 100, 'offset': 0}, all_pages=True, max_pages=20)
+    return [{'user': m['user'], 'roles': m.get('roles')} for m in items if isinstance(m.get('user'), dict)], coverage
+
+
 def create_issue(client: Client, project: dict, args, result: dict) -> None:
     """Create one issue in the configured project after persisting intent.
 
@@ -631,6 +638,14 @@ def create_issue(client: Client, project: dict, args, result: dict) -> None:
         fields['assigned_to_id'] = positive(args.assigned_to_id)
     if args.parent_issue_id is not None:
         fields['parent_issue_id'] = positive(args.parent_issue_id)
+        resolve_issue(client, project, fields['parent_issue_id'])
+    if 'assigned_to_id' in fields:
+        members, coverage = project_members(client, project)
+        if 'error' in coverage:
+            raise VGateError(coverage['error']['code'], coverage['error']['exit_code'])
+        if not any(type(m['user'].get('id')) is int and m['user']['id'] == fields['assigned_to_id']
+                   for m in members):
+            raise VGateError('ASSIGNEE_NOT_VERIFIED', 2 if coverage['complete'] else 10)
     receipt_path = external_path(args.receipt)
     lock = external_path(str(receipt_path) + '.lock')
     body_path = Path(args.description_file).absolute()
@@ -684,6 +699,27 @@ def create_issue(client: Client, project: dict, args, result: dict) -> None:
             raise failure
     finally:
         lock.unlink(missing_ok=True)
+
+
+def verify_close(client: Client, project: dict, iid: int, update: dict, result: dict) -> None:
+    """An acknowledged PUT alone cannot establish the final ticket state."""
+    try:
+        fresh = resolve_issue(client, project, iid)[0]
+    except VGateError:
+        raise VGateError('CLOSE_READBACK_UNAVAILABLE', 9, 'unknown') from None
+    status = fresh.get('status')
+    fields = fresh.get('custom_fields')
+    expected = update['custom_fields'][0]
+    if not isinstance(fields, list):
+        fields = []
+    values = [f.get('value') for f in fields if isinstance(f, dict) and f.get('id') == expected['id']]
+    result['data']['verified'] = {'status': status, 'done_ratio': fresh.get('done_ratio'),
+                                  'spent_hours': fresh.get('spent_hours'),
+                                  'merge_request': values[0] if len(values) == 1 else None}
+    if (not isinstance(status, dict) or status.get('id') != update['status_id']
+            or status.get('is_closed') is not True or type(fresh.get('done_ratio')) is not int
+            or fresh['done_ratio'] != update['done_ratio'] or values != [expected['value']]):
+        raise VGateError('CLOSE_READBACK_MISMATCH', 9, 'unknown')
 
 
 def close_issue(client: Client, project: dict, iid: int, args, result: dict) -> None:
@@ -747,34 +783,34 @@ def close_issue(client: Client, project: dict, iid: int, args, result: dict) -> 
         failure = None
         try:
             entry = client.call('/time_entries.json', time_entry=time_fields).get('time_entry')
-            if not isinstance(entry, dict) or type(entry.get('id')) is not int or entry.get('issue', {}).get('id') != iid:
+            if (not isinstance(entry, dict) or type(entry.get('id')) is not int or entry['id'] <= 0
+                    or not isinstance(entry.get('issue'), dict) or entry['issue'].get('id') != iid):
                 raise VGateError('UNEXPECTED_WRITE_RESPONSE', 9, 'unknown')
             receipt.update(state='sending-close', time_entry_id=entry['id'])
-            write_receipt(receipt_path, receipt)
+            result['data'] = {'time_entry_id': entry['id'], 'receipt': str(receipt_path), 'retry_allowed': False}
+            try:
+                write_receipt(receipt_path, receipt)
+            except OSError:
+                raise VGateError('TIME_RECEIPT_FAILED_CLOSE_NOT_SENT', 9, 'unknown') from None
             client.call(f'/issues/{iid}.json', update=update)
+            result['data']['http_acknowledged'] = True
+            verify_close(client, project, iid, update, result)
             receipt['state'] = 'closed'
             result['outcome'] = 'closed'
         except VGateError as exc:
-            # shortcut: a failure after the time entry exists is not auto-resumed, re-running with a new receipt would log time twice
-            receipt['state'] = ('unknown' if exc.outcome == 'unknown' else 'rejected') + ('-after-time' if receipt['time_entry_id'] else '')
-            result['outcome'] = 'unknown' if exc.outcome == 'unknown' else 'rejected'
-            failure = exc
-        result['data'] = {'state': receipt['state'], 'time_entry_id': receipt['time_entry_id'], 'receipt': str(receipt_path), 'retry_allowed': False}
-        if receipt['state'] == 'closed':
-            try:
-                fresh = resolve_issue(client, project, iid)[0]
-                values = {f.get('id'): f.get('value') for f in fresh.get('custom_fields', [])}
-                result['data']['verified'] = {'status': fresh.get('status'), 'done_ratio': fresh.get('done_ratio'),
-                                              'spent_hours': fresh.get('spent_hours'), 'merge_request': values.get(field['id'])}
-            except VGateError:
-                result['warnings'].append('Readback unavailable; HTTP acknowledgement only.')
+            # Preserve the successful time entry even if the second write failed.
+            outcome = 'unknown' if exc.outcome == 'unknown' else 'rejected'
+            receipt['state'] = outcome + ('-after-time' if receipt['time_entry_id'] else '')
+            failure = VGateError(exc.kind, exc.code, outcome)
+        result['data'].update(state=receipt['state'], time_entry_id=receipt['time_entry_id'],
+                              receipt=str(receipt_path), retry_allowed=False)
         try:
             write_receipt(receipt_path, receipt)
         except OSError:
             result['warnings'].append('Result receipt could not be persisted; check the issue before any new action.')
         if failure:
             if receipt['time_entry_id']:
-                result['warnings'].append('Time entry exists but the close update did not complete; do not log time again.')
+                result['warnings'].append('Time entry exists. Closure is unverified. Do not log time again.')
             raise failure
     finally:
         lock.unlink(missing_ok=True)
@@ -990,9 +1026,8 @@ def main(argv: list[str] | None = None) -> int:
                     result['coverage'] = {'complete': 'issue_custom_fields' in details}
                     result['warnings'].append('Project issue_custom_fields requires Redmine 4.2+ and suitable permissions; no admin endpoint fallback.')
                 elif result['operation'] == 'project members':
-                    items, coverage = collect(client, f'/projects/{project["id"]}/memberships.json', 'memberships',
-                                              {'limit': 100, 'offset': 0}, all_pages=True, max_pages=20)
-                    result.update(data={'members': [{'user': m['user'], 'roles': m.get('roles')} for m in items if isinstance(m.get('user'), dict)]}, coverage=coverage)
+                    members, coverage = project_members(client, project)
+                    result.update(data={'members': members}, coverage=coverage)
                 elif result['operation'] == 'issue list':
                     items, coverage = collect(client, '/issues.json', 'issues', {
                         'project_id': project['id'], 'subproject_id': '!*', 'status_id': '*', 'limit': args.limit, 'offset': args.offset},
@@ -1007,10 +1042,10 @@ def main(argv: list[str] | None = None) -> int:
                     code = {'closed': 0, 'rejected': 8, 'unknown': 9}.get(result['outcome'], 0)
                 elif result['operation'] == 'time list':
                     resolve_issue(client, project, iid)
-                    entries = client.call('/time_entries.json', query={'issue_id': iid, 'limit': 100}).get('time_entries')
-                    if not isinstance(entries, list):
-                        raise VGateError('INVALID_METADATA', 7)
-                    result['data'] = {'time_entries': entries}
+                    entries, coverage = collect(client, '/time_entries.json', 'time_entries',
+                                                {'issue_id': iid, 'limit': 100, 'offset': 0},
+                                                all_pages=True, max_pages=20)
+                    result.update(data={'time_entries': entries}, coverage=coverage)
                 elif args.command == 'publish-comment':
                     if args.reconcile:
                         result['identity'], result['data'] = recover(client, project, external_path(args.receipt, existing=True), args.target)

@@ -5,6 +5,8 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 # Finishing a Development Branch
 
+Include applicable design sync results and outstanding QA retests in the local handoff. Preserve ignored reports and evidence before cleanup.
+
 ## Overview
 
 **Core principle:** Verify tests → confirm branch and base → resolve any missing action → execute the user's choice.

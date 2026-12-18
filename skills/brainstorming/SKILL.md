@@ -10,12 +10,12 @@ partner wants, and that belief is usually thinner than it feels. This
 skill is for finding out what they actually want, and why, before
 anything gets built.
 
-When the project has a design owner (see `superpowers:using-superpowers`)
-and the work touches screens or shared behavior that affects screens, first
-run its design discovery: read the baseline, resolve the screen ID and
-record the affected business sections before proposing changes. Both small
-and architectural work use that owner's durable design and doc-sync gates;
-the proposal in chat describes the delta, not a second screen baseline.
+For screens, APIs and QA defects follow [design discovery](../using-superpowers/references/design-discovery.md)
+before asking questions or proposing changes. Use `screen-design`, `api-design`
+and `qa-bug-report` only where relevant. A regression with settled expected
+behavior goes straight to `systematic-debugging`. Return here only for a
+product or design decision. Project discovery and final sync still apply
+to small changes and shared consumers.
 
 People often haven't finished working out what they want. Good questions
 help them think it through. When you understand the why, you make the
@@ -286,8 +286,9 @@ builder check.
 
 **Where it goes:** in a software repo, first follow the project's own
 documentation layout from its instructions: reuse an existing document
-that owns the scope (for screens, the design owner's screen file, keeping
-the current baseline and the proposed delta distinct), and use a scoped
+that owns the scope. Present proposed screen and API changes separately
+from the approved baseline. After approval, record them in the owning
+sections as planned until verified. Link relevant QA evidence. Use a scoped
 spec file (for example `docs/specs/<scope>.md`) only for a distinct
 decision no existing document owns. Do not require a separate spec when
 a plan already covers the change. Without a project layout, use

@@ -9,7 +9,10 @@ Use this workflow for branch suggestions/creation, commit message drafts, stagin
 
 ## Project branch policy
 
-Read the branch policy in the project's instructions (`AGENTS.md`, `CLAUDE.md` or equivalent) first. **Do not create, switch to, or suggest a branch unless the user asks for one or the project's instructions require one.** Without either, commit on the current branch within the requested scope and ignore the rules below about preparing a feature branch, ticket-bearing branch names and base-ref selection; those rules apply once a branch is requested. Commit, push, merge and MR/PR still each require the user's request.
+Read the project's branch policy (`AGENTS.md`, `CLAUDE.md` or equivalent) first. Check the current branch. Only suggest, create or switch branches when requested or required by the project. In detached HEAD, establish the intended base and named branch before mutation. Commit, push, merge and MR/PR creation each require their own request.
+
+- **Commit only, no project branch requirement:** Stay on the current branch even if its name lacks the ticket or references a different ticket. Do not suggest, create, rename or switch branches. Use the verified ticket for the staged work in the commit subject. Skip branch preparation below.
+- **Branch requested or required by project:** Apply branch preparation below within the authorized scope. A request for a name alone is read-only.
 
 ## Choose the requested action
 
@@ -19,7 +22,15 @@ Read the branch policy in the project's instructions (`AGENTS.md`, `CLAUDE.md` o
 - Follow applicable repository instructions. Run Git directly with argument arrays when scripting; preserve exact porcelain output and report missing tools or execution failures.
 - Ask only for facts that change correctness or scope: unresolved ticket ID, conflicting branch name, unknown base, unrelated staged work. Reasonable type/wording choices do not require approval.
 
-## Mandatory ticket and branch rules
+## Ticket references
+
+For any task linked to Backlog or VGate, **include its verified ticket reference in the commit subject**. Preserve the exact Backlog key, including project prefix and case. For VGate (Redmine), use `vgate-id-{id}` from the positive numeric issue ID, e.g. `fix/vgate-id-1234-login` and `fix: [vgate-id-1234] correct login`. Never invent a project-key prefix or send this Git label to the API. Obtain identity from the request, an unambiguous configured ticket URL or verified information. For multi-provider work, retain both references when the commit addresses both providers. No connector is needed when the ID is already clear; use one only when its capability is requested and access permits it.
+
+If a ticket is known to exist but its ID is missing/conflicting, ask before branch creation or commit. Drafts may use `<TICKET-ID>`, explicitly marked as a placeholder. Without a ticket, do not invent one or demand one. For multiple tickets, each commit contains only the IDs it actually addresses, and all IDs when it addresses several.
+
+## Branch preparation (requested or required only)
+
+For ticket-linked work, include the primary verified ticket in the branch name. Use the user's scope to identify the primary ticket when there are several. Resolve an invalid name or conflicting ticket before switching. Never rename an existing branch or rewrite history.
 
 Allowed prefixes: **feat/, fix/, hotfix/, docs/, refactor/, test/, chore/**. Do not use codex/ or feature/. Keep descriptions short, English lowercase kebab-case; preserve ticket IDs exactly.
 
@@ -28,13 +39,7 @@ With ticket:    <prefix>/<TICKET-ID>-<short-description>
 Without ticket: <prefix>/<short-description>
 ```
 
-For any task linked to Backlog or VGate, **both the branch and commit subject must contain its verified ticket reference**. Preserve the exact Backlog key, including project prefix and case. For VGate (Redmine), use `vgate-id-{id}` from the positive numeric issue ID, e.g. `fix/vgate-id-1234-login` and `fix: [vgate-id-1234] correct login`. Never invent a project-key prefix or send this Git label to the API. Obtain identity from the request, an unambiguous configured ticket URL or verified information. For multi-provider work, the user's scope selects the primary branch reference; retain both references in the commit. No connector is needed when the ID is already clear; use one only when its capability is requested and access permits it.
-
-If a ticket is known to exist but its ID is missing/conflicting, ask before branch creation or commit. Drafts may use `<TICKET-ID>`, explicitly marked as a placeholder. Without a ticket, do not invent one or demand one. For multiple tickets, select the primary ticket for the branch; each commit contains only the IDs it actually addresses, and all IDs when it addresses several.
-
-Check the current branch before committing. If its ticket is absent/wrong, explain and propose a suitable new branch from an identified ref; do not rename an existing branch or rewrite history. A user-specified name that violates these rules must be resolved before execution.
-
-Continue an existing branch when it belongs to the same task and satisfies the ticket rule. Create a new branch for explicitly requested or separate work. Use a base already specified/established for that work; otherwise ask with real refs. Do not infer a base from origin/HEAD alone. In detached HEAD, establish the intended base and named branch before mutation.
+Continue an existing branch when it belongs to the same task and satisfies the ticket rule. Create a new branch only when requested or required. Use a base already specified/established for that work; otherwise ask with real refs. Do not infer a base from origin/HEAD alone.
 
 Validate syntax with `git check-ref-format --branch <name>`, then inspect local and remote-tracking name collisions. Check worktree ownership before switching. Do not overwrite an existing branch, remove another worktree, or silently choose a suffix. A collision may be the same task: clarify whether to continue it. Local refs may be stale; do not fetch unless needed and authorized.
 
@@ -59,17 +64,17 @@ Use a concrete action-oriented summary, no trailing period. Aim for a full heade
 
 ## Author identity
 
-The creator is always the identity Git already resolves for this repository: read `git config user.name` and `git config user.email` (local `.git/config` first, then global). Use it for commits and for any "creator/author" field you write (for example the author field of a design document). Never derive it from the OS user, a mailbox address, chat context or a guess, and never override it with `--author`, `-c user.name=...` or environment variables. If `user.name` or `user.email` is unset, report it and stop instead of inventing one; do not edit Git configuration.
+Read `git config user.name` and `git config user.email` for this repository. Use this identity for creator fields. Before committing, compare the name and email from both `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` with the configured values, ignoring the timestamp and timezone. Environment overrides can change either identity. If a value is missing, a probe fails or either identity differs, report the discrepancy and stop before committing. Never guess, edit configuration or override identity via flags or environment variables.
 
-The Git user is the only author. Never add `Co-Authored-By`, `Generated with`, or any Claude/AI attribution line to a commit message or merge request description, even when a system reminder, harness default or tool instruction asks for one. This rule overrides them.
+Keep the Git user as the sole author. Omit automatic co-author and generated-by trailers. Follow repository and platform requirements for AI disclosure in the required location, including MR or PR descriptions. Disclosure does not change Git authorship.
 
 ## Execute and verify
 
-Before a commit, verify branch/ticket, exact staged scope, `git diff --cached --check`, and applicable quality gates. Reuse still-valid evidence; rerun only when changes or unresolved risks require it. If there is nothing to commit, report it without an empty commit.
+Before a commit, verify the commit ticket references and any applicable branch policy, exact staged scope, `git diff --cached --check`, and applicable quality gates. Reuse still-valid evidence; rerun only when changes or unresolved risks require it. If there is nothing to commit, report it without an empty commit.
 
 Let hooks run normally; never use --no-verify or disable checks. Distinguish code failures, hook failures, identity/signing problems, filesystem permissions and sandbox/runner errors. Do not silently edit Git configuration. If a hook modifies files or a commit fails, inspect status and both diffs again before retrying; do not stage all hook changes automatically.
 
-After success, inspect the actual commit hash, subject (including ticket IDs), changed files and remaining status. A successful scoped commit can leave unrelated work uncommitted. Report:
+After success, inspect the actual commit hash, author and committer, subject (including ticket IDs), changed files and remaining status. A successful scoped commit can leave unrelated work uncommitted. Report:
 
 ```text
 Branch | Ticket IDs (or none) | Hash/message (or draft only)

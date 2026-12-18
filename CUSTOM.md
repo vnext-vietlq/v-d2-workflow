@@ -27,6 +27,36 @@ Giải quyết xung đột nếu có, tăng `version` trong `.claude-plugin/plug
 - **Design owner và skill domain:** nếu project có skill design (ví dụ `fe-project-conventions` với `references/detail-design.md`), các bước discovery/doc-sync được bật; nếu có `fe-*`/`be-*`, `fe-quality-gate`/`be-quality-gate` thì dùng chúng. Định nghĩa ở `skills/using-superpowers/SKILL.md`.
 - **Review:** `requesting-code-review` và `receiving-code-review` dùng luồng GitLab, `findings-contract`, `domain-review` (quy trình 6 bước). `code-reviewer.md` giữ bản upstream cho review cuối của plan; review chỉ đọc dùng `read-only-reviewer.md`.
 
+## Thiết kế và QA
+
+| Skill | Ví dụ yêu cầu | Vị trí mặc định |
+| --- | --- | --- |
+| [screen-design](skills/screen-design/SKILL.md) | Viết thiết kế màn hình đăng nhập từ code hiện tại | `docs/specs/screens/` |
+| [api-design](skills/api-design/SKILL.md) | So sánh thiết kế API tạo dự án với OpenAPI | `docs/specs/apis/` |
+| [qa-bug-report](skills/qa-bug-report/SKILL.md) | Ghi nhận lỗi và bằng chứng trong đợt kiểm thử này | `QA/` |
+
+Ưu tiên quy ước và template có sẵn của dự án. Xem [quy trình phối hợp](skills/using-superpowers/references/documentation.md) để biết khi nào cần đối chiếu tài liệu với code và khi nào chỉ đọc. Ví dụ chạy từ thư mục Superpowers bằng PowerShell, thay đường dẫn dự án và contract theo thực tế.
+
+```powershell
+$project = 'D:/VNEXT/auto-cad'
+python -B skills/screen-design/scripts/validate_screen.py "$project/docs/specs/screens"
+python -B skills/api-design/scripts/validate_api.py "$project/docs/specs/apis" --contract "$project/apps/api/openapi.yaml"
+python -B skills/qa-bug-report/scripts/validate_qa.py "$project/QA"
+python -B skills/using-superpowers/scripts/check_doc_links.py $project "$project/docs/specs"
+```
+
+Các lệnh trên chỉ đọc. Mã thoát 1 báo lỗi kiểm tra. Đọc cả cảnh báo trong JSON. Kiểm tra OpenAPI chỉ đối chiếu định danh, hỗ trợ JSON và một phần cú pháp YAML. Với dự án chưa có contract, bỏ `--contract`. Chỉ dùng `--reserve` khi cần tạo thư mục cho bug mới.
+
+## Kiểm thử các skill tùy chỉnh
+
+Từ thư mục gốc, dùng Python 3.10+ và Git để chạy bộ test offline.
+
+```powershell
+python -B -m unittest discover -s tests/custom-skills -v
+```
+
+Test Git và GitLab dùng repository tạm. Test VGate dùng phản hồi HTTP giả lập và ghi receipt trong thư mục tạm. Các tình huống [kiểm tra quyết định của agent](tests/custom-skills/branch-pressure.md) chạy riêng trong phiên mới.
+
 ## Biến môi trường
 
 - `FORGE_GITLAB_HOSTS=gitlab.vnext.vn` — bắt buộc để `gitlab-workflow` gọi GitLab self-hosted. Người dùng cần `glab` đã đăng nhập.

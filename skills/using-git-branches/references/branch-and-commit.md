@@ -1,6 +1,6 @@
 # Examples and verification
 
-PROJ-123 and PROJ-456 below are hypothetical IDs, not values to execute. Replace them only with verified IDs.
+PROJ-123 and PROJ-456 below are hypothetical IDs, not values to execute. Replace them only with verified IDs. The branch column applies only when branch preparation is requested or required. For a commit-only request on `develop` with no branch policy, use the same commit subject and stay on `develop`.
 
 | Intent               | Branch                      | Commit                                 |
 | -------------------- | --------------------------- | -------------------------------------- |
@@ -15,7 +15,7 @@ PROJ-123 and PROJ-456 below are hypothetical IDs, not values to execute. Replace
 
 Wrong: feature/PROJ-123-export or codex/PROJ-123-export (unsupported prefix);
 fix/proj-123-login when the ID is PROJ-123 (changed case);
-fix/login plus fix: [PROJ-123] correct redirect (branch missing required ID);
+fix/login plus fix: [PROJ-123] correct redirect (when preparing a ticket branch);
 fix: update stuff (not concrete); invented IDs for ticketless tasks.
 
 A fix and its regression tests can share one fix commit. Independent installation docs should be a separate docs commit. A genuine multi-ticket fix uses, for example,
@@ -28,12 +28,12 @@ For VGate (Redmine), derive `vgate-id-{id}` from the verified positive numeric i
 Use realistic requests and inspect observable Git state, not wording matches in this skill.
 
 - Name/message-only requests: HEAD, index and worktree remain unchanged.
-- Backlog/VGate: exact canonical ID appears in branch and commit; missing/conflicting IDs block execution, placeholders remain draft-only.
+- Backlog/VGate: exact canonical ID appears in the commit and any requested or required branch name; missing/conflicting IDs block execution, placeholders remain draft-only.
 - No ticket: no invented ID. Multiple tickets: primary branch ID and exact related commit IDs.
-- Wrong current branch ID, duplicate/invalid names, conflicting explicit names, detached HEAD: resolve before mutation without rename/rewrite.
+- During branch preparation, wrong branch ID, duplicate/invalid names or conflicting explicit names: resolve before mutation without rename/rewrite.
 - Existing unrelated staged changes, mixed hunks, untracked and ignored files: preserve unrelated bytes and index entries; commit only the authorized scope.
 - Failed hooks or hooks modifying files: re-inspect status/diffs; no bypass or automatic broad staging.
-- Missing identity/signing, permission or sandbox errors: report the actual cause, without config changes or bypasses.
+- Missing identity, differing effective author or committer, signing, permission or sandbox errors: report the actual cause, without config changes or bypasses.
 - Empty staged scope: no empty commit. Successful commit with unrelated remaining work: report remaining paths without cleaning.
 - No push request: no push/MR/merge.
 - GitLab selection: correct MR wording and actual hostname, no remote action merely from provider selection.
