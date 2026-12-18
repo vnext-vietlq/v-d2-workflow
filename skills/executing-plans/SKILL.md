@@ -42,6 +42,8 @@ that norms say you ask about first (a merge, a push to a shared branch, a
 publish); and a plan so broken that every path forward is a guess. For
 those, stop and ask.
 
+For affected screens, endpoints or QA reports, apply the [documentation handoff](../using-superpowers/references/documentation.md) before work and after feedback.
+
 ## When to Use
 
 - You have a plan from superpowers:writing-plans and your human partner

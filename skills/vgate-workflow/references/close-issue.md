@@ -8,11 +8,13 @@ python -B <installed-skill>/scripts/vgate.py close-issue ID --hours H --activity
 
 1. Gather real values, never guess:
    - `time activities` for `--activity-id` (e.g. 19 Code, 9 Implement, 20 Test, 29 Review Code).
-   - `time list ID` to see what is already logged, so hours are not double counted.
+   - `time list ID` to see what is already logged, so hours are not double counted. Stop if coverage is incomplete.
    - `--hours`: the actual time worked, from the user (≤24, two decimals). Do not copy the estimate.
    - `--spent-on`: the day the work was done (defaults to today).
    - `--mr-url`: the real Merge Request URL (`https://host/group/project/merge_requests/N`), taken from `gitlab-workflow` output or the user.
-2. Show the user the exact hours, activity, date, comment and MR URL and get a clear yes. Reuse earlier approval only for the same values.
+2. Show the exact hours, activity, date, comment, MR URL, closed status and progress. Get a clear yes or reuse earlier approval for the same values.
 3. Run with a **new** external absolute receipt path.
-4. Fields written, and nothing else: time entry (`issue_id`, `hours`, `activity_id`, `spent_on`, `comments`) and issue update (`status_id` = the status named `Close`, `done_ratio` = 100, custom field named `Merge Request` = MR URL). The field ID is read from the issue, not hardcoded; if the issue has no `Merge Request` field the command stops before any write. An already-closed issue is refused.
-5. Outcome `closed` returns `data.time_entry_id` and a readback `data.verified` (status, done ratio, spent hours, MR field). `rejected` (exit 8) or `unknown` (exit 9) with `time_entry_id` set means the time entry exists: do **not** log time again; inspect with `context` and `time list`, then ask the user. Time and close are two requests, so a failure between them is not rolled back.
+4. The script logs time once, saves the time entry ID and then updates status, progress and the Merge Request field. Defaults are the closed status named `Close` and 100 percent. Explicit overrides must select a closed status and progress in 0..100. Missing MR field or an already closed ticket stops both writes.
+5. Report `closed` only when readback matches the selected status ID, closed flag, progress and exact MR URL. Report `data.time_entry_id` and the observed fields in `data.verified` when available.
+
+If the result contains a time entry ID, **never log that time again**. A failed intermediate receipt write stops before the ticket update. A successful PUT sets `data.http_acknowledged` but missing or mismatched readback returns `unknown` (exit 9). On any uncertain or partial result, preserve the output and receipt, check `context` and `time list`, and ask the user how to proceed. Do not rerun the two-step command. The writes cannot be rolled back together.

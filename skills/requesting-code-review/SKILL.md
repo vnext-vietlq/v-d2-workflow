@@ -11,6 +11,8 @@ This skill owns review analysis and the [general](assets/general-comment-templat
 
 Agents and reviewers must use only the fifteen [allowlisted Forge functions through their CLI commands](../gitlab-workflow/references/script-contract.md). Direct `glab`, other provider CLI, curl, HTTP/SDK or provider MCP/connector calls are forbidden, including read-only fallback. Do not import private helpers, use ad hoc Python or modify the wrapper to bypass it. If a capability, provider CLI or saved login is unavailable, stop that operation and report it; human login setup is outside this review workflow.
 
+For affected screens, contracts and QA evidence apply the [documentation handoff](../using-superpowers/references/documentation.md) at the selected snapshot. Keep local-only reports out of published comments.
+
 ## Collect the correct scope
 
 - `working-tree`: tracked changes against HEAD and explicit coverage for untracked paths; no fetch.

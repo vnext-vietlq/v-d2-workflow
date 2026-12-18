@@ -5,6 +5,8 @@ description: Use when encountering any bug, test failure, or unexpected behavior
 
 # Systematic Debugging
 
+For a reported QA defect, use `qa-bug-report` to locate prior evidence. Check screen and API expectations before diagnosis. Preserve the original report during investigation.
+
 ## Overview
 
 **Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.

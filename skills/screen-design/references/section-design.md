@@ -1,0 +1,7 @@
+# Section design
+
+- A records identity, version, creator, dates, lifecycle, route patterns, query defaults, aliases, locales, redirects and evidence. Explicitly mark embedded controls as having no independent route. Preserve original authorship and creation date. For new records use verified Git identity per [using-git-branches](../../using-git-branches/SKILL.md) when applicable. Mark unavailable history. Default to YYYY-MM-DD and document version 1.0, incrementing the minor version on content changes.
+- B records purpose, users, prerequisites, access and where enforcement occurs. Trace missing access and expired session behavior separately.
+- Repeat C.n for each user-recognizable business area. Include visible labels, control type, data source, defaults and editability by mode. For each action trace visibility, enablement, trigger, confirmation, cancellation, pending state, repeat submission, success, failure, retry and downstream effects as applicable. Record actual validation limits, timing, blocking behavior and localized messages. Distinguish backend-only checks.
+- D ties initialization, cross-section dependencies, state reset and navigation together. E indexes the [API mappings](api-mapping.md).
+- F records rules, exceptions and open decisions. G links evidence including source entrypoints, tests, gaps and mixed implementation status. Avoid copying plans or component trees.
