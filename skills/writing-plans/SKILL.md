@@ -13,14 +13,14 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** Implementation runs where the project's branch policy says (see `superpowers:using-git-branches`): usually the current checkout and branch. Use an isolated worktree (`superpowers:using-git-worktrees`) only when the user or the project asks for one.
+**Context:** Implementation runs where the project's branch policy says (see `v-d2-workflow:using-git-branches`): usually the current checkout and branch. Use an isolated worktree (`v-d2-workflow:using-git-worktrees`) only when the user or the project asks for one.
 
 **Save plans to:** the plan location the project's instructions set (for example `docs/plans/<feature-name>.md`); otherwise `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`.
 - (User preferences for plan location override both)
 
 ## Scope Check
 
-Search existing plans and task lists for the same scope before creating a new plan. Reuse them and keep their separate or embedded checklist convention. When the project has a design owner (see `superpowers:using-superpowers`) and the work touches screens or common code, run its design discovery, read the canonical designs and record section deltas. Do not require a second spec when this plan contains the approved requirements; screen designs remain durable baselines.
+Search existing plans and task lists for the same scope before creating a new plan. Reuse them and keep their separate or embedded checklist convention. When the project has a design owner (see `v-d2-workflow:using-superpowers`) and the work touches screens or common code, run its design discovery, read the canonical designs and record section deltas. Do not require a second spec when this plan contains the approved requirements; screen designs remain durable baselines.
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
 
@@ -60,7 +60,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use v-d2-workflow:subagent-driven-development or v-d2-workflow:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -96,7 +96,7 @@ owns the code, in that task's own step style.]
 ---
 ```
 
-For each task, load the project's testing companion for the touched area before specifying test code (see `superpowers:test-driven-development`, "Project testing companions"); for backend tasks, record verification commands from the project's quality gate. Record the chosen test level, observable contract, required harness or mock boundary, and exact project test command in the task. Name these skills in the execution handoff so an implementer with only the task brief can load them. Expected RED/GREEN results in a plan are predictions, not execution evidence.
+For each task, load the project's testing companion for the touched area before specifying test code (see `v-d2-workflow:test-driven-development`, "Project testing companions"); for backend tasks, record verification commands from the project's quality gate. Record the chosen test level, observable contract, required harness or mock boundary, and exact project test command in the task. Name these skills in the execution handoff so an implementer with only the task brief can load them. Expected RED/GREEN results in a plan are predictions, not execution evidence.
 
 ## Task Structure
 
@@ -211,7 +211,7 @@ them to review the plan and choose an execution method before implementation.
 **"Plan complete and saved to `<plan path>`. Please review the plan. Does it capture what you want?"**
 
 **If Subagent-driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
+- **REQUIRED SUB-SKILL:** Use v-d2-workflow:subagent-driven-development
 
 **If Native chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
+- **REQUIRED SUB-SKILL:** Use v-d2-workflow:executing-plans

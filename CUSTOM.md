@@ -1,24 +1,24 @@
 # Superpowers — bản fork tùy chỉnh
 
-Fork local của [obra/superpowers](https://github.com/obra/superpowers), dùng chung cho mọi project. Nhánh `custom` = upstream + các tùy chỉnh dưới đây.
+Fork local của [obra/superpowers](https://github.com/obra/superpowers), dùng chung cho mọi project. Nhánh `main` chứa các tùy chỉnh dưới đây.
 
 ## Cài vào Claude Code
 
 ```text
-/plugin marketplace add D:\VNEXT\superpowers
-/plugin install superpowers@superpowers-custom
+/plugin marketplace add D:\VNEXT\v-d2-workflow
+/plugin install v-d2-workflow@vnext
 ```
 
-Skill có tiền tố `superpowers:` (ví dụ `superpowers:gitlab-workflow`).
+Skill có tiền tố `v-d2-workflow:` (ví dụ `v-d2-workflow:gitlab-workflow`).
 
 ## Cập nhật khi upstream có bản mới
 
 ```powershell
-git -C D:\VNEXT\superpowers fetch upstream
-git -C D:\VNEXT\superpowers merge upstream/main
+git -C D:\VNEXT\v-d2-workflow fetch upstream
+git -C D:\VNEXT\v-d2-workflow merge upstream/main
 ```
 
-Giải quyết xung đột nếu có, tăng `version` trong `.claude-plugin/plugin.json` và `.claude-plugin/marketplace.json` (ví dụ `7.0.3-custom.1`), rồi chạy `/plugin marketplace update superpowers-custom` trong Claude Code.
+Giải quyết xung đột nếu có, tăng `version` trong `.claude-plugin/plugin.json` và `.claude-plugin/marketplace.json` (ví dụ `7.0.3-custom.1`), rồi chạy `/plugin marketplace update vnext` trong Claude Code.
 
 ## Tùy chỉnh so với upstream
 

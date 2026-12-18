@@ -1,5 +1,5 @@
 #!/bin/sh
-# SessionStart hook for superpowers plugin
+# SessionStart hook for V-D2 Workflow
 
 set -eu
 
@@ -107,7 +107,7 @@ case "${BASH_VERSION:-}" in
 esac
 
 escape_for_json "$using_superpowers_content"
-session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'superpowers:using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n</EXTREMELY_IMPORTANT>"
+session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'v-d2-workflow:using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n</EXTREMELY_IMPORTANT>"
 
 # Output context injection as JSON.
 # Cursor hooks expect additional_context (snake_case).

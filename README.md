@@ -1,4 +1,4 @@
-# V-D2 Workflow · Superpowers Custom
+# V-D2 Workflow
 
 Bộ **21 kỹ năng** hỗ trợ lập trình với AI, phát triển từ [obra/superpowers](https://github.com/obra/superpowers). Bản tùy chỉnh này bổ sung thiết kế màn hình, thiết kế API, quản lý lỗi QA, Git, GitLab và VGate. Mã nguồn bản dùng chung nằm trên [nhánh main](https://github.com/vnext-vietlq/v-d2-workflow/tree/main).
 
@@ -12,6 +12,15 @@ Mỗi kỹ năng (skill) là một bộ hướng dẫn để AI thực hiện m�
 - [Kiểm tra sau khi cài](#kiểm-tra-sau-khi-cài) · [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng) · [Xử lý sự cố](#xử-lý-sự-cố) · [Cấu hình GitLab và VGate](#cấu-hình-gitlab-và-vgate) · [Cập nhật](#cập-nhật)
 
 ## Cài đặt
+
+Tên tiện ích là **V-D2 Workflow** (`v-d2-workflow`), kho tiện ích là **VNEXT** (`vnext`). Trên Claude Code và Codex, dùng mã cài đặt **`v-d2-workflow@vnext`**. Địa chỉ kho mã nguồn vẫn là `vnext-vietlq/v-d2-workflow`.
+
+### Chuyển từ tên cũ
+
+1. Kiểm tra nguồn của bản đã cài. Bản tùy chỉnh trước đây dùng `superpowers@superpowers-custom` trên Claude Code và `superpowers@superpowers-dev` trên Codex.
+2. Trong trình quản lý tiện ích, tắt bản cũ để tránh nạp hai bộ kỹ năng cùng tên. Nếu công cụ báo địa chỉ kho đã đăng ký, kiểm tra các tiện ích đang dùng trước khi bỏ đăng ký kho cũ. Thêm lại kho từ hướng dẫn bên dưới.
+3. Cài `v-d2-workflow@vnext` và mở phiên mới. Trong hướng dẫn riêng của dự án, đổi cách gọi có tiền tố như `superpowers:screen-design` thành `v-d2-workflow:screen-design`. Công cụ gọi bằng tên ngắn vẫn dùng `screen-design`. Tên thư mục `using-superpowers`, `diagnosing-superpowers` và các đường dẫn tài liệu hiện có được giữ nguyên.
+4. [Kiểm tra sau khi cài](#kiểm-tra-sau-khi-cài) trước khi gỡ bản cũ. Nếu gắn kỹ năng trực tiếp qua liên kết thư mục, cập nhật bản sao tại chỗ và mở phiên mới.
 
 Chọn **một cách nạp** cho mỗi công cụ để tránh trùng tên kỹ năng. Ưu tiên cài tiện ích nếu công cụ hỗ trợ. Tùy nền tảng, tiện ích có thể tự nạp hướng dẫn khi bắt đầu phiên. Khi chỉ gắn thư mục, hãy kiểm tra riêng việc tự kích hoạt.
 
@@ -35,10 +44,10 @@ Chạy lần lượt hai lệnh sau trong phiên Claude Code.
 
 ```text
 /plugin marketplace add vnext-vietlq/v-d2-workflow
-/plugin install superpowers@superpowers-custom
+/plugin install v-d2-workflow@vnext
 ```
 
-Nếu dùng bản trên máy, thay lệnh đầu bằng `/plugin marketplace add D:\VNEXT\v-d2-workflow`. Tên kho tiện ích lấy từ [tệp cấu hình Claude Code](.claude-plugin/marketplace.json). Mở phiên mới rồi thử `/superpowers:screen-design` nếu lệnh hiện trong danh sách lệnh `/`, hoặc yêu cầu bằng lời như bên dưới. [Hướng dẫn về kho tiện ích của Claude Code](https://code.claude.com/docs/en/plugin-marketplaces).
+Nếu dùng bản trên máy, thay lệnh đầu bằng `/plugin marketplace add D:\VNEXT\v-d2-workflow`. Tên kho tiện ích lấy từ [tệp cấu hình Claude Code](.claude-plugin/marketplace.json). Mở phiên mới rồi thử `/v-d2-workflow:screen-design` nếu lệnh hiện trong danh sách lệnh `/`, hoặc yêu cầu bằng lời như bên dưới. [Hướng dẫn về kho tiện ích của Claude Code](https://code.claude.com/docs/en/plugin-marketplaces).
 
 ### Codex CLI và Codex App
 
@@ -46,13 +55,13 @@ Nếu dùng bản trên máy, thay lệnh đầu bằng `/plugin marketplace add
 
 ```bash
 codex plugin marketplace add vnext-vietlq/v-d2-workflow --ref main
-codex plugin add superpowers@superpowers-dev
+codex plugin add v-d2-workflow@vnext
 codex plugin list
 ```
 
-Nếu dùng bản trên máy, chạy `codex plugin marketplace add .` tại thư mục gốc của bản sao thay cho lệnh đầu. `superpowers-dev` là [tên kho tiện ích của Codex](.agents/plugins/marketplace.json). Khi cài từ GitHub, `--ref main` chọn nhánh `main`.
+Nếu dùng bản trên máy, chạy `codex plugin marketplace add .` tại thư mục gốc của bản sao thay cho lệnh đầu. `vnext` là [tên kho tiện ích của Codex](.agents/plugins/marketplace.json). Khi cài từ GitHub, `--ref main` chọn nhánh `main`. Khi cài từ bản sao, hãy kiểm tra phiên bản Git đã ghi nhận có tên mới trong cả hai tệp cấu hình. Codex có thể đọc bản Git thay vì nội dung chưa ghi nhận.
 
-**Bản ứng dụng** — Nếu mục `Plugins` hiển thị kho **Superpowers Dev**, chọn tiện ích **Superpowers** từ nguồn đó. Nếu không thấy kho này hoặc chỉ muốn dùng trong một dự án, [gắn thư mục](#gắn-kỹ-năng-theo-dự-án) vào `.agents/skills` của dự án rồi mở phiên mới. Trong trình soạn thảo, gõ `$` và chọn kỹ năng theo tên mà Codex hiển thị. [Tài liệu về kỹ năng của Codex](https://developers.openai.com/codex/skills/).
+**Bản ứng dụng** — Nếu mục `Plugins` hiển thị kho **VNEXT**, chọn tiện ích **V-D2 Workflow** từ nguồn đó. Nếu không thấy kho này hoặc chỉ muốn dùng trong một dự án, [gắn thư mục](#gắn-kỹ-năng-theo-dự-án) vào `.agents/skills` của dự án rồi mở phiên mới. Trong trình soạn thảo, gõ `$` và chọn kỹ năng theo tên mà Codex hiển thị. [Tài liệu về kỹ năng của Codex](https://developers.openai.com/codex/skills/).
 
 ### Gemini CLI
 
@@ -68,7 +77,7 @@ Tiện ích dùng [GEMINI.md](GEMINI.md) để nạp `using-superpowers` và hư
 ```bash
 copilot plugin marketplace add vnext-vietlq/v-d2-workflow
 copilot plugin marketplace list
-copilot plugin install superpowers@superpowers-custom
+copilot plugin install v-d2-workflow@vnext
 ```
 
 Kiểm tra tên kho tiện ích đã đăng ký ở bước hai. Nếu phiên bản của bạn hiển thị tên khác, dùng tên đó sau `@`. Xem [tài liệu Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing). Với Copilot trong VS Code, xem cách gắn theo dự án dưới đây.
@@ -141,7 +150,7 @@ Gộp mục tương ứng vào cấu hình OpenCode hiện tại. Giữ nguyên 
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
+  "plugin": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
 }
 ```
 
@@ -149,11 +158,11 @@ Gộp mục tương ứng vào cấu hình OpenCode hiện tại. Giữ nguyên 
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
+  "plugins": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
 }
 ```
 
-Nếu dùng đường dẫn trên máy trên V2, trỏ tới thư mục gốc chứa [index.js](index.js). Khởi động lại OpenCode. Xem thêm [cơ chế tích hợp](docs/README.opencode.md), lưu ý các ví dụ trong tài liệu gốc dùng địa chỉ kho của tác giả.
+Nếu dùng bản cục bộ với V2, trỏ tới thư mục gốc chứa [index.js](index.js). Khởi động lại OpenCode. Xem thêm [cơ chế tích hợp](docs/README.opencode.md).
 
 ### Pi và OMP
 
@@ -181,11 +190,11 @@ Các lệnh dưới đây dựa trên cách tích hợp của Superpowers và d�
 | --- | --- |
 | Antigravity | `agy plugin install https://github.com/vnext-vietlq/v-d2-workflow` |
 | Devin CLI | `devin plugins install vnext-vietlq/v-d2-workflow` |
-| Factory Droid | `droid plugin marketplace add https://github.com/vnext-vietlq/v-d2-workflow` rồi `droid plugin install superpowers@superpowers-custom` |
-| Kimi Code | Trong phiên Kimi chạy `/plugins install https://github.com/vnext-vietlq/v-d2-workflow` |
-| Qwen Code | `qwen extensions install vnext-vietlq/v-d2-workflow` rồi chọn `superpowers` khi được hỏi |
+| Factory Droid | `droid plugin marketplace add https://github.com/vnext-vietlq/v-d2-workflow` rồi `droid plugin install v-d2-workflow@vnext` |
+| Kimi Code | Trong phiên Kimi chạy `/plugins install https://github.com/vnext-vietlq/v-d2-workflow/tree/main` |
+| Qwen Code | `qwen extensions install vnext-vietlq/v-d2-workflow` rồi chọn `v-d2-workflow` khi được hỏi |
 | Hermes Agent | `hermes plugins install vnext-vietlq/v-d2-workflow --enable` |
-| Muse | Từ thư mục chứa bản sao chạy `muse plugins install ./` rồi `muse plugins approve superpowers` để cho phép chạy lệnh khởi động |
+| Muse | Từ thư mục chứa bản sao chạy `muse plugins install ./` rồi `muse plugins approve v-d2-workflow` để cho phép chạy lệnh khởi động |
 
 Antigravity có thể nhận đủ kỹ năng nhưng bỏ qua lệnh khởi động dành cho công cụ khác. Với Hermes, nếu phiên dài mất hướng dẫn sau khi rút gọn ngữ cảnh, hãy mở phiên mới.
 
@@ -217,7 +226,7 @@ Bạn có thể mô tả việc cần làm bằng tiếng Việt. Nêu rõ **m�
 
 Khi muốn chỉ định kỹ năng, dùng tên trong bảng tra bên dưới. Chọn cách gọi mà công cụ hỗ trợ.
 
-- **Claude Code** — Gõ `/`, chọn `/superpowers:screen-design` nếu có, rồi nhập yêu cầu. Ví dụ `/superpowers:screen-design Mô tả màn hình đăng nhập từ mã nguồn hiện tại.`
+- **Claude Code** — Gõ `/`, chọn `/v-d2-workflow:screen-design` nếu có, rồi nhập yêu cầu. Ví dụ `/v-d2-workflow:screen-design Mô tả màn hình đăng nhập từ mã nguồn hiện tại.`
 - **Codex** — Gõ `$`, chọn `screen-design` trong danh sách gợi ý rồi nhập yêu cầu. Nếu có nhiều bản, kiểm tra tên nguồn cài đặt.
 - **Các công cụ khác** — Nếu công cụ đã nạp kỹ năng, có thể viết trực tiếp “Hãy dùng kỹ năng `screen-design` để mô tả màn hình đăng nhập”. Nếu AI không tìm thấy, xem [cách xử lý sự cố](#xử-lý-sự-cố).
 
@@ -326,7 +335,7 @@ Mã `BUG-012` trong dự án và số phiếu VGate là hai định danh độc 
 | Hiện tượng | Cách kiểm tra |
 | --- | --- |
 | Không tìm thấy kỹ năng | Mở phiên mới, kiểm tra thư mục cài có chứa `<tên-kỹ-năng>/SKILL.md` và công cụ được phép đọc đường dẫn đích. |
-| Có `brainstorming` nhưng thiếu `qa-bug-report` | Kiểm tra nguồn cài đặt. Bản gốc và bản tùy chỉnh có cùng tên tiện ích `superpowers`. |
+| Có `brainstorming` nhưng thiếu `qa-bug-report` | Kiểm tra nguồn cài đặt. Chọn `v-d2-workflow` từ kho `vnext` và kiểm tra xem bản `superpowers` cũ có đang chạy cùng lúc hay không. |
 | Gọi đích danh được nhưng AI không tự chọn | Kiểm tra `using-superpowers` và quyền chạy lệnh khởi động. Nếu chỉ gắn thư mục, xem [hướng dẫn cho từng dự án](#gắn-kỹ-năng-theo-dự-án). |
 | AI chọn sai quy trình | Yêu cầu “Dùng `diagnosing-superpowers` để tìm chỗ phiên này đi sai quy trình, dẫn bằng chứng và đề xuất cách khắc phục”. Kiểm tra dữ liệu nhạy cảm trước khi chia sẻ bản ghi. |
 
@@ -344,9 +353,9 @@ Không đưa mã truy cập bí mật vào yêu cầu gửi cho AI, tệp đư�
 
 ## Cập nhật
 
-- Claude Code dùng `/plugin marketplace update superpowers-custom` rồi cập nhật tiện ích trong `/plugin`.
-- Codex CLI dùng `codex plugin marketplace upgrade superpowers-dev` để làm mới kho tiện ích từ Git. Kiểm tra lại tiện ích đã cài bằng `codex plugin list`.
-- Gemini CLI dùng `gemini extensions update superpowers`. Devin CLI dùng `devin plugins update superpowers`. Qwen Code dùng `qwen extensions update superpowers`. Muse dùng `muse plugins update superpowers`.
+- Claude Code dùng `/plugin marketplace update vnext` rồi cập nhật tiện ích trong `/plugin`.
+- Codex CLI dùng `codex plugin marketplace upgrade vnext` để làm mới kho tiện ích từ Git. Kiểm tra lại tiện ích đã cài bằng `codex plugin list`.
+- Gemini CLI dùng `gemini extensions update v-d2-workflow`. Devin CLI dùng `devin plugins update v-d2-workflow`. Qwen Code dùng `qwen extensions update v-d2-workflow`. Muse dùng `muse plugins update v-d2-workflow`.
 - Nếu liên kết tới bản sao, chạy `git pull --ff-only` trong bản sao trên nhánh `main`. Chạy lại bước gắn thư mục khi có kỹ năng mới. Với tiện ích lưu bản sao trong bộ nhớ đệm, cập nhật qua trình quản lý tiện ích của công cụ.
 
 Mở phiên mới và lặp lại bước kiểm tra. Xem [ghi chú phát hành của dự án gốc](RELEASE-NOTES.md) và [hướng dẫn riêng của bản tùy chỉnh](CUSTOM.md).

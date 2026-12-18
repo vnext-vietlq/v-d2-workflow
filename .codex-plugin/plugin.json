@@ -1,14 +1,14 @@
 {
-  "name": "superpowers",
-  "version": "7.1.0",
-  "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
+  "name": "v-d2-workflow",
+  "version": "7.1.0-custom.1",
+  "description": "V-D2 Workflow: screen and API design, QA, GitLab and VGate workflows built on Superpowers.",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com",
     "url": "https://github.com/obra"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/vnext-vietlq/v-d2-workflow",
+  "repository": "https://github.com/vnext-vietlq/v-d2-workflow",
   "license": "MIT",
   "keywords": [
     "brainstorming",
@@ -23,9 +23,9 @@
   "skills": "./skills/",
   "hooks": {},
   "interface": {
-    "displayName": "Superpowers",
-    "shortDescription": "Planning, TDD, and debugging",
-    "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
+    "displayName": "V-D2 Workflow",
+    "shortDescription": "Thiết kế, kiểm thử và Git",
+    "longDescription": "V-D2 Workflow giúp lập kế hoạch, thiết kế màn hình và API, kiểm thử, quản lý lỗi và rà soát mã nguồn.",
     "developerName": "Jesse Vincent",
     "category": "Developer Tools",
     "capabilities": [
@@ -37,8 +37,8 @@
       "I've got an idea for something I'd like to build.",
       "Let's add a feature to this project."
     ],
-    "websiteURL": "https://github.com/obra/superpowers",
-    "supportURL": "https://github.com/obra/superpowers/issues",
+    "websiteURL": "https://github.com/vnext-vietlq/v-d2-workflow",
+    "supportURL": "https://github.com/vnext-vietlq/v-d2-workflow/issues",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
     "brandColor": "#F59E0B",

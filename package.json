@@ -1,7 +1,7 @@
 {
-  "name": "superpowers",
-  "version": "7.1.0",
-  "description": "Superpowers skills and runtime bootstrap for coding agents",
+  "name": "v-d2-workflow",
+  "version": "7.1.0-custom.1",
+  "description": "V-D2 Workflow: screen and API design, QA, GitLab and VGate workflows built on Superpowers.",
   "type": "module",
   "main": ".opencode/plugins/superpowers.js",
   "keywords": [

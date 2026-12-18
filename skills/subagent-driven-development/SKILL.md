@@ -5,7 +5,7 @@ description: Use when executing implementation plans with independent tasks in t
 
 # Subagent-Driven Development
 
-When the project has a design owner (see superpowers:using-superpowers), tasks that touch a screen or common code with screen consumers follow it: resolve identity and read the baseline before dispatch, and assign one writer for each shared design; the controller owns the final merged document and consumer coverage. Skip this for work that touches no screens.
+When the project has a design owner (see v-d2-workflow:using-superpowers), tasks that touch a screen or common code with screen consumers follow it: resolve identity and read the baseline before dispatch, and assign one writer for each shared design; the controller owns the final merged document and consumer coverage. Skip this for work that touches no screens.
 
 Execute plan by dispatching a fresh implementer subagent per task, a task review (spec compliance + code quality) after each, and a broad whole-branch review at the end.
 
@@ -80,7 +80,7 @@ digraph process {
     "More tasks remain?" [shape=diamond];
     "Final review and finish: read references/final-review.md" [shape=box];
     "Final review clean: delete this plan's workspace" [shape=box];
-    "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
+    "Use v-d2-workflow:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
     "Setup: worktree, ledger check, read plan, pre-flight review" -> "Dispatch implementer subagent (./implementer-prompt.md)";
     "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer asks questions?";
@@ -96,15 +96,15 @@ digraph process {
     "More tasks remain?" -> "Dispatch implementer subagent (./implementer-prompt.md)" [label="yes"];
     "More tasks remain?" -> "Final review and finish: read references/final-review.md" [label="no"];
     "Final review and finish: read references/final-review.md" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
+    "Final review clean: delete this plan's workspace" -> "Use v-d2-workflow:finishing-a-development-branch";
 }
 ```
 
 ## Setup
 
 Work in the current checkout on the current branch, following the
-project's branch policy (superpowers:using-git-branches). Use another
-branch, or an isolated worktree (superpowers:using-git-worktrees), only
+project's branch policy (v-d2-workflow:using-git-branches). Use another
+branch, or an isolated worktree (v-d2-workflow:using-git-worktrees), only
 when your human partner or the project's instructions ask for one, and ask
 before creating either.
 
