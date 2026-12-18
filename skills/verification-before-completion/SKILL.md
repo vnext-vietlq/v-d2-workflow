@@ -21,6 +21,10 @@ If you haven't run the verification command in this message, you cannot claim it
 
 ## The Gate Function
 
+When the project has a design owner (see `superpowers:using-superpowers`) and the work touches screens or common code with screen consumers, first evaluate the owner's design completion contract against final source, including feedback fixes. Report IDs, files and headings patched or checked with no change (with reasons), consumer coverage and design image status. Keep structural checks distinct from semantic requirement/code/design review; no command or prose-matching test alone proves that consistency. Missing or stale affected design, or an unresolved core discrepancy, prevents a completion claim.
+
+Choose verification commands with the project's quality gate skills for the touched files (for example `fe-quality-gate` for frontend, `be-quality-gate` for backend); without them, use the commands in the project's instructions.
+
 ```
 BEFORE claiming any status or expressing satisfaction:
 
@@ -46,12 +50,13 @@ Skip any step = lying, not verifying
 | Regression test works | Red-green cycle verified | Test passes once |
 | Agent completed | VCS diff shows changes | Agent reports "success" |
 | Requirements met | Line-by-line checklist | Tests passing |
+| Design synced | Design owner status with final snapshot, sections, consumers and image evidence | Regex/resource tests, old sync before feedback, date-only diff |
 
 ## Red Flags - STOP
 
 - Using "should", "probably", "seems to"
 - Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
-- About to commit/push/PR without verification
+- About to commit/push/MR/PR without verification
 - Trusting agent success reports
 - Relying on partial verification
 - Thinking "just this once"
@@ -109,7 +114,7 @@ Skip any step = lying, not verifying
 - ANY variation of success/completion claims
 - ANY expression of satisfaction
 - ANY positive statement about work state
-- Committing, PR creation, task completion
+- Committing, MR/PR creation, task completion
 - Moving to next task
 - Delegating to agents
 

@@ -39,10 +39,16 @@ expect(buildSearchQuery({ tag: 'urgent' })).toBe('tag:"urgent"');
 ```
 
 **No change detectors.** If only intentional decisions can fail a test —
-a constant's value, exact message wording, private structure — it fires
+a constant's value, incidental message wording, private structure — it fires
 on redesign and sleeps through bugs. Test the behavior that depends on
 the decision: not `expect(MAX_RETRIES).toBe(5)` but "a failing call is
 retried 5 times and the 6th attempt never happens."
+
+Exact text assertions are appropriate when the wording is specified by a
+business requirement or acceptance criterion. Assert the user-visible text
+in the relevant state, using the requirement as the expected value rather
+than copying it from the implementation. Otherwise, prefer assertions on
+meaningful behavior over incidental wording.
 
 **Behavior, not text.** Asserting that a script, skill, or config
 contains an exact line proves only that the source is the source. Run

@@ -1,0 +1,32 @@
+# Standalone command and recovery contract
+
+Use `python -B <installed-skill>/scripts/vgate.py`; resolve the path relative to [SKILL.md](../SKILL.md). Commands and `--help` emit a single JSON envelope. Help does not read credentials. `--env-file ABSOLUTE` works at root or command level and follows the complete-group rules in [configuration](configuration-and-api.md).
+
+| Command                                                               | Scope                                                                                                                            |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `issue get ID-or-URL`, `context ID-or-URL`                            | Verified project/issue and returned journals/relations/watchers/children/attachment metadata                                     |
+| `issue list`, `projects`                                              | `--limit 1..100`, `--offset N`, optional `--all --max-pages 1..1000` (default 20); bounded pagination, explicit partial coverage |
+| `issue statuses`, `issue trackers`                                    | Visible metadata                                                                                                                 |
+| `project custom-fields`                                               | Project-scoped fields; unsupported versions/permissions reported, no admin fallback                                              |
+| `read-resource ID-or-URL --attachment-id N --out ABSOLUTE`            | One selected issue attachment into a new external file; no overwrite/unpack/execute                                              |
+| `publish-comment ID-or-URL --body-file PATH --receipt ABSOLUTE`       | Exact nonempty UTF-8 body, one notes-only PUT                                                                                    |
+| `publish-comment [matching-ID-or-URL] --reconcile --receipt ABSOLUTE` | GET-only observation of original target; no body file, PUT or receipt-state promotion                                            |
+| `time activities`, `time list ID-or-URL`                              | Read-only: time-entry activity IDs; time entries already logged on the issue                                                     |
+| `close-issue ID-or-URL --hours H --activity-id N --mr-url URL [--spent-on YYYY-MM-DD] [--time-comment T] [--status-id N] [--done-ratio 0..100] --receipt ABSOLUTE` | POST `/time_entries.json` (actual hours), then one PUT `/issues/N.json` (status Close, `done_ratio` 100, custom field "Merge Request"); never retried (see [close-issue](close-issue.md)) |
+| `create-issue --subject T --description-file PATH --tracker-id N [--priority-id N] --receipt ABSOLUTE` | One POST `/issues.json` (project, tracker, subject, description, optional priority); 201 returns the issue ID; never retried, no reconcile (see [create-issue](create-issue.md)) |
+
+Envelope: `schema_version`, `operation`, `outcome`, `identity`, `fetched_at`, `data`, `coverage`, `warnings`, `errors`. Identity retains `provider: vgate`, full normalized `instance`, `project_id`, `project_identifier`, `issue_id`. Diagnostics are fixed identifiers; API error bodies/headers and raw exceptions are never echoed. Recursive output redaction covers sensitive keys, literal/encoded token and credential-shaped text. Actor output is projected to its ID before use.
+
+Exit codes: 0 successful read or acknowledged publication; 2 configuration/input/local error; 3 authentication; 4 permission; 5 unavailable; 6 rate retry budget exhausted; 7 transport/protocol/read error; 8 definite write rejection; 9 unknown publication; 10 incomplete collection/context. A bounded page is not a complete project inventory. Offset pages are not atomic; duplicates/no progress and missing fields must be reported.
+
+Limits: 30-second socket timeout, 120-second command deadline checked between requests/chunks/waits; DNS/platform blocking may exceed the nominal deadline. Maximum 10 MiB per JSON/attachment response, 20 MiB total, 1 MiB exact UTF-8 note. GET transient HTTP errors receive at most two retries with bounded Retry-After waits; auth/TLS/schema/config errors do not retry. PUT never retries. Redirects are rejected; no arbitrary endpoint command exists.
+
+## Durable intent and uncertainty
+
+Receipt/download paths must be absolute and outside all detected Git/generated projects, with no symlink components. Keep drafts outside source as well. A receipt holds provider/instance/project/issue identity, actor ID, baseline journal IDs, UTC start time, body SHA256/byte length and state; no note body or credential. The script creates an exclusive `.lock`, writes/fsyncs an atomic `sending` receipt, and only then attempts PUT. Failure to save intent means no PUT. Existing receipt or stale lock blocks resending and is never automatically removed. Avoid concurrent manipulation of the external artifact directory.
+
+HTTP 204 records `accepted`, `http_acknowledged: true`, `journal_id: null`, `note_verified: false`. Readback can add candidates but cannot identify this particular attempt in the presence of identical concurrent notes. Do not fabricate `#note-{journal-id}`: Redmine note anchors are not documented as journal IDs here. A failed readback preserves acknowledgement. If the final receipt cannot be saved, the returned acknowledgement remains valid; retain the output and the earlier intent for recovery.
+
+Timeout, interrupted send, HTTP 408/gateway failures or malformed acknowledgement leave the write unknown. Never use another transport to resend. Reconciliation checks the original identity and reads journals against baseline, actor, time, exact hash and byte length. Matching candidates are observations, including same-actor concurrent posts; no candidates does not prove failure. It never mutates the issue, promotes unknown to confirmed, or retries PUT. Receipt locking is local and cannot guarantee exactly-once behavior across different receipt files/accounts/machines.
+
+For a new attempt after uncertainty, explain the observed evidence and duplicate risk and obtain explicit authorization for that new attempt. Never erase intent, alter body silently, add hidden idempotency markers or delete possible duplicates.

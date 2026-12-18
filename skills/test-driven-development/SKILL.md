@@ -5,6 +5,8 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 # Test-Driven Development (TDD)
 
+When the project has a design owner (see `superpowers:using-superpowers`), run its before-code design discovery before screen or common code. Derive behavior tests from evidenced requirements and design, including API mapping and validation boundaries. Do not test skill sentence matches as proof the workflow works.
+
 ## Overview
 
 Write the test first. Watch it fail. Write minimal code to pass.
@@ -43,6 +45,16 @@ Write code before the test? Delete it. Start over.
 - Delete means delete
 
 Implement fresh from tests. Period.
+
+## Project testing companions
+
+Before writing a RED test, load the project's testing skill for the area the change touches, unless it is already loaded for this task: for example `fe-testing` for frontend, or for backend the project's quality gate (`be-quality-gate`) plus the domain skill for the change (schema, HTTP contract, auth, jobs). Use it to choose the smallest observable test level and the stack-appropriate assertions, fixtures, mocking boundaries and harness. Read only the references it marks as relevant; do not load every linked skill.
+
+This skill still owns RED → GREEN → REFACTOR and the evidence that the test failed for the intended reason before implementation and passed afterward. The companion owns test techniques; it does not replace this cycle. Inspect the current package scripts or build files and use the project's own commands and execution rules rather than copying the generic commands below. Retain the test command and the relevant failure/pass output as evidence.
+
+If the touched area has no runnable test setup yet, there is no RED → GREEN cycle to run: report that clearly instead of inventing commands or treating a mock or scaffold as evidence.
+
+Treat cross-skill links as responsibility routing. If a linked skill is already loaded for this task, apply its guidance and continue at the current step; do not reload it or restart its workflow because of a backlink.
 
 ## Red-Green-Refactor
 
@@ -294,6 +306,7 @@ Extract validation for multiple fields if needed.
 
 Before marking work complete:
 
+- [ ] With a project design owner, when the change touches a screen or common code with screen consumers: its doc-sync ran after the final fix, refactor and feedback changes, with section, consumer and image evidence or checked-no-change. Green tests alone do not allow completion with a stale or missing design or a core requirement discrepancy.
 - [ ] Every new function/method has a test
 - [ ] Watched each test fail before implementing
 - [ ] Each test failed for expected reason (feature missing, not typo)

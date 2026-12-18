@@ -11,12 +11,14 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
+**Context:** Implementation runs where the project's branch policy says (see `superpowers:using-git-branches`): usually the current checkout and branch. Use an isolated worktree (`superpowers:using-git-worktrees`) only when the user or the project asks for one.
 
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
+**Save plans to:** the plan location the project's instructions set (for example `docs/plans/<feature-name>.md`); otherwise `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`.
+- (User preferences for plan location override both)
 
 ## Scope Check
+
+Search existing plans and task lists for the same scope before creating a new plan. Reuse them and keep their separate or embedded checklist convention. When the project has a design owner (see `superpowers:using-superpowers`) and the work touches screens or common code, run its design discovery, read the canonical designs and record section deltas. Do not require a second spec when this plan contains the approved requirements; screen designs remain durable baselines.
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
 
@@ -66,6 +68,9 @@ independently testable deliverable.
 
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
+[When there is no separate spec: the approved source of the requirements, with the requirements written in this plan.]
+
+**Affected screens:** [Only with a project design owner: screen ID, canonical design link, business headings and delta; include indirect common consumers, or evidence that none apply]
 
 ## Global Constraints
 
@@ -89,10 +94,14 @@ owns the code, in that task's own step style.]
 ---
 ```
 
+For each task, load the project's testing companion for the touched area before specifying test code (see `superpowers:test-driven-development`, "Project testing companions"); for backend tasks, record verification commands from the project's quality gate. Record the chosen test level, observable contract, required harness or mock boundary, and exact project test command in the task. Name these skills in the execution handoff so an implementer with only the task brief can load them. Expected RED/GREEN results in a plan are predictions, not execution evidence.
+
 ## Task Structure
 
 ````markdown
 ### Task N: [Component Name]
+
+**Affected screens:** [Only with a project design owner: IDs, design links, headings; exact API mapping, action or frontend validation delta where relevant]
 
 **Files:**
 - Create: `exact/path/to/file.py`
@@ -129,7 +138,9 @@ algorithm they do not determine.
 Run: `pytest tests/path/test.py::test_name -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Doc-sync and verify** — with a project design owner, for screen or common-consumer tasks run its after-code gate against the final source and record updated, checked-no-change, not-applicable or pending with evidence; otherwise run the project's quality gate for the touched files.
+
+- [ ] **Step 6: Commit (only when authorized)**
 
 ```bash
 git add tests/path/test.py src/path/file.py
@@ -186,7 +197,7 @@ them to review the plan and choose an execution method before implementation.
 
 **When no execution method has already been supplied:**
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
+**"Plan complete and saved to `<plan path>`. Please review the plan. Which execution approach would you prefer?**
 
 - **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
 - **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
@@ -195,7 +206,7 @@ them to review the plan and choose an execution method before implementation.
 
 **When an execution method has already been supplied:**
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
+**"Plan complete and saved to `<plan path>`. Please review the plan. Does it capture what you want?"**
 
 **If Subagent-driven chosen:**
 - **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development

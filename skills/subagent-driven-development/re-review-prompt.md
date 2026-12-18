@@ -27,6 +27,13 @@ Subagent (general-purpose):
 
     ## The Fix
 
+    **Updated screen context (only with a project design owner and screen work):** [SCREEN_IDS_PATHS_SECTIONS_AND_NEW_SNAPSHOT]
+    When the task touches a screen or common code with screen consumers, use the
+    design owner's review gate to check the fix's doc-sync result and affected
+    common consumers. Read relevant main-body sections at the new code snapshot
+    even when the fix omitted a needed docs diff. Stale design introduced or left
+    by this fix is in scope; stay read-only.
+
     Read the implementer's report (fix reports are appended at the end):
     [REPORT_FILE]
 

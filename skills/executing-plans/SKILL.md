@@ -21,10 +21,6 @@ the final reviewer is the second pair of eyes.
 prove each step with a test you watched fail and then pass, and leave a
 record that survives your own forgetting.
 
-**Never on main:** if you are on `main` or `master`, your first action is
-to create a branch for this plan (see Setup). No commit of this plan lands
-on main unless your human partner explicitly asked for main.
-
 **Narration:** between tool calls, narrate at most one short line — the
 ledger and the tool results carry the record.
 
@@ -111,20 +107,11 @@ digraph process {
 
 ## Setup
 
-Ensure the work happens in an isolated workspace: use
-superpowers:using-git-worktrees to create one or verify the existing one.
-Never start implementation on a main/master branch without your human
-partner's explicit consent.
-
-**Branch before your first edit.** Run `git branch --show-current`. If it
-prints `main` or `master`, create a branch for this plan before touching
-any file (a worktree via superpowers:using-git-worktrees, or at least
-`git switch -c <plan-file-basename>`), and make every commit there. This
-is not a stop: it needs no permission, so do it and keep going. Commit on
-main only when your human partner has said in so many words to work on
-main. "Execute the plan", "implement it" and "go ahead" are requests to do
-the work, not consent to put it on main. Name the branch in your final
-message.
+Work in the current checkout on the current branch, following the
+project's branch policy (superpowers:using-git-branches). Use another
+branch, or an isolated worktree (superpowers:using-git-worktrees), only
+when your human partner or the project's instructions ask for one, and ask
+before creating either.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks whose commits already exist — the same
@@ -199,6 +186,14 @@ never in a call of its own.
 
 ### 2. Work the steps
 
+When the project has a design owner (see superpowers:using-superpowers)
+and the task touches a screen or common code with screen consumers: before
+the first step, read the affected designs and run its before-code
+discovery, carrying IDs, business sections and deltas from the brief; after
+the last step, run its after-code doc-sync on final source, including common
+consumers and images, and record its status in the ledger. Repeat the
+doc-sync after feedback or when you revisit the task.
+
 The plan's steps are already in RED-GREEN order; follow them in that
 order under superpowers:test-driven-development, loaded at setup. A test
 step's code is written first and run first. Watching it fail is a step,
@@ -232,6 +227,8 @@ in this session — not inferred from the diff looking right:
   it writes the command, exit status, summary line, and log filename into the ledger line.
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
+- With a project design owner and a screen or common-consumer task: its
+  after-code doc-sync ran on final source and its status is in the ledger.
 
 **REQUIRED SUB-SKILL:** superpowers:verification-before-completion governs
 the claim. If any item is missing, the task is not complete: finish it.
@@ -331,7 +328,6 @@ Use superpowers:finishing-a-development-branch.
 
 | Excuse | Reality |
 |--------|---------|
-| "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready. |
 | "I remember what Task N says" | You remember a summary. The brief has the exact values. Read it. |
 | "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
 | "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
