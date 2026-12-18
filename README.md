@@ -1,400 +1,358 @@
-# Superpowers
+# V-D2 Workflow · Superpowers Custom
 
-Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
+Bộ **21 kỹ năng** hỗ trợ lập trình với AI, phát triển từ [obra/superpowers](https://github.com/obra/superpowers). Bản tùy chỉnh này bổ sung thiết kế màn hình, thiết kế API, quản lý lỗi QA, Git, GitLab và VGate. Mã nguồn bản dùng chung nằm trên [nhánh main](https://github.com/vnext-vietlq/v-d2-workflow/tree/main).
 
-## Table of Contents
+**Mới bắt đầu?** [Cài đặt](#cài-đặt) theo công cụ bạn dùng, [kiểm tra kết quả](#kiểm-tra-sau-khi-cài), rồi thử [làm một tính năng từ đầu đến cuối](#làm-một-tính-năng-từ-đầu-đến-cuối). Nếu đã cài, bạn có thể [tra cứu 21 kỹ năng](#tra-cứu-21-kỹ-năng) hoặc xem [cách ghi nhận lỗi](#ghi-nhận-và-kiểm-thử-lại-lỗi).
 
-- [How it works](#how-it-works)
-- [Commercial Services](#commercial-services)
-- [Getting Started](#installation)
-  - [Claude Code](#claude-code)
-  - [Antigravity](#antigravity)
-  - [Codex App](#codex-app)
-  - [Codex CLI](#codex-cli)
-  - [Cursor](#cursor)
-  - [Devin CLI](#devin-cli)
-  - [Factory Droid](#factory-droid)
-  - [Gemini CLI](#gemini-cli)
-  - [GitHub Copilot CLI](#github-copilot-cli)
-  - [Grok Build CLI](#grok-build-cli)
-  - [Kimi Code](#kimi-code)
-  - [OpenCode](#opencode)
-  - [Pi](#pi)
-  - [Qwen Code](#qwen-code)
-  - [Hermes Agent](#hermes-agent)
-  - [Muse](#muse)
-- [The Basic Workflow](#the-basic-workflow)
-- [When Something Goes Wrong](#when-something-goes-wrong)
-- [Community](#community)
-- [What's Inside](#whats-inside)
-- [Philosophy](#philosophy)
-- [Contributing](#contributing)
-- [Updating](#updating)
-- [License](#license)
-- [Visual companion telemetry](#visual-companion-telemetry)
+Mỗi kỹ năng (skill) là một bộ hướng dẫn để AI thực hiện một loại công việc. Nếu dùng cùng một mô hình AI qua nhiều công cụ, hãy cấu hình từng công cụ riêng. Để có đủ 6 kỹ năng tùy chỉnh, kiểm tra nguồn `vnext-vietlq/v-d2-workflow` trước khi cài.
 
-## How it works
+- [Claude Code](#claude-code) · [Codex CLI và Codex App](#codex-cli-và-codex-app) · [Gemini CLI](#gemini-cli) · [GitHub Copilot CLI](#github-copilot-cli)
+- [Cursor, VS Code, Windsurf và Grok Build](#gắn-kỹ-năng-theo-dự-án) · [OpenCode](#opencode) · [Pi và OMP](#pi-và-omp)
+- [Antigravity, Devin CLI, Factory Droid, Kimi Code, Qwen Code, Hermes và Muse](#các-công-cụ-khác)
+- [Kiểm tra sau khi cài](#kiểm-tra-sau-khi-cài) · [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng) · [Xử lý sự cố](#xử-lý-sự-cố) · [Cấu hình GitLab và VGate](#cấu-hình-gitlab-và-vgate) · [Cập nhật](#cập-nhật)
 
-It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. 
+## Cài đặt
 
-Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. 
+Chọn **một cách nạp** cho mỗi công cụ để tránh trùng tên kỹ năng. Ưu tiên cài tiện ích nếu công cụ hỗ trợ. Tùy nền tảng, tiện ích có thể tự nạp hướng dẫn khi bắt đầu phiên. Khi chỉ gắn thư mục, hãy kiểm tra riêng việc tự kích hoạt.
 
-After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
+Nếu cài trực tiếp từ GitHub, bỏ qua bước tải mã nguồn về máy. Nếu muốn dùng đường dẫn trên máy, chọn lệnh theo hệ điều hành. Nếu đã có bản sao, dùng đường dẫn thực tế của bạn.
 
-Next up, once you say "go", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
+**Windows PowerShell**
 
-There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.
+```powershell
+git clone --branch main https://github.com/vnext-vietlq/v-d2-workflow.git D:\VNEXT\v-d2-workflow
+```
 
-## Commercial Services
+**macOS / Linux**
 
-If you're using Superpowers in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@primeradiant.com.
-
-## Installation
-
-Installation differs by harness. If you use more than one, install Superpowers separately for each one.
+```bash
+git clone --branch main https://github.com/vnext-vietlq/v-d2-workflow.git "$HOME/src/v-d2-workflow"
+```
 
 ### Claude Code
 
-Superpowers is available via the [official Claude plugin marketplace](https://claude.com/plugins/superpowers)
+Chạy lần lượt hai lệnh sau trong phiên Claude Code.
 
-#### Official Marketplace
-
-- Install the plugin from Anthropic's official marketplace:
-
-  ```bash
-  /plugin install superpowers@claude-plugins-official
-  ```
-
-#### Superpowers Marketplace
-
-The Superpowers marketplace provides Superpowers and some other related plugins for Claude Code.
-
-- Register the marketplace:
-
-  ```bash
-  /plugin marketplace add obra/superpowers-marketplace
-  ```
-
-- Install the plugin from this marketplace:
-
-  ```bash
-  /plugin install superpowers@superpowers-marketplace
-  ```
-
-### Antigravity
-
-Install Superpowers as a plugin from this repository:
-
-```bash
-agy plugin install https://github.com/obra/superpowers
+```text
+/plugin marketplace add vnext-vietlq/v-d2-workflow
+/plugin install superpowers@superpowers-custom
 ```
 
-Antigravity lists each installed skill's description, and the description of
-the `using-superpowers` skill prompts the model to load that skill at the start
-of a conversation. Reinstall with the same command to update.
+Nếu dùng bản trên máy, thay lệnh đầu bằng `/plugin marketplace add D:\VNEXT\v-d2-workflow`. Tên kho tiện ích lấy từ [tệp cấu hình Claude Code](.claude-plugin/marketplace.json). Mở phiên mới rồi thử `/superpowers:screen-design` nếu lệnh hiện trong danh sách lệnh `/`, hoặc yêu cầu bằng lời như bên dưới. [Hướng dẫn về kho tiện ích của Claude Code](https://code.claude.com/docs/en/plugin-marketplaces).
 
-### Codex App
+### Codex CLI và Codex App
 
-Superpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
+**Bản dòng lệnh** — Với phiên bản hỗ trợ `codex plugin`, chạy các lệnh sau trong cửa sổ dòng lệnh.
 
-- In the Codex app, click on Plugins in the sidebar.
-- You should see `Superpowers` in the Coding section.
-- Click the `+` next to Superpowers and follow the prompts.
+```bash
+codex plugin marketplace add vnext-vietlq/v-d2-workflow --ref main
+codex plugin add superpowers@superpowers-dev
+codex plugin list
+```
 
-### Codex CLI
+Nếu dùng bản trên máy, chạy `codex plugin marketplace add .` tại thư mục gốc của bản sao thay cho lệnh đầu. `superpowers-dev` là [tên kho tiện ích của Codex](.agents/plugins/marketplace.json). Khi cài từ GitHub, `--ref main` chọn nhánh `main`.
 
-Superpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
-
-- Open the plugin search interface:
-
-  ```bash
-  /plugins
-  ```
-
-- Search for Superpowers:
-
-  ```bash
-  superpowers
-  ```
-
-- Select `Install Plugin`.
-
-### Cursor
-
-- In Cursor Agent chat, install from marketplace:
-
-  ```text
-  /add-plugin superpowers
-  ```
-
-- Or search for "superpowers" in the plugin marketplace.
-
-### Devin CLI
-
-- Install the plugin from this repository:
-
-  ```bash
-  devin plugins install obra/superpowers
-  ```
-
-- Update to the latest version with:
-
-  ```bash
-  devin plugins update superpowers
-  ```
-
-### Factory Droid
-
-- Register the marketplace:
-
-  ```bash
-  droid plugin marketplace add https://github.com/obra/superpowers
-  ```
-
-- Install the plugin:
-
-  ```bash
-  droid plugin install superpowers@superpowers
-  ```
+**Bản ứng dụng** — Nếu mục `Plugins` hiển thị kho **Superpowers Dev**, chọn tiện ích **Superpowers** từ nguồn đó. Nếu không thấy kho này hoặc chỉ muốn dùng trong một dự án, [gắn thư mục](#gắn-kỹ-năng-theo-dự-án) vào `.agents/skills` của dự án rồi mở phiên mới. Trong trình soạn thảo, gõ `$` và chọn kỹ năng theo tên mà Codex hiển thị. [Tài liệu về kỹ năng của Codex](https://developers.openai.com/codex/skills/).
 
 ### Gemini CLI
 
-- Install the extension:
+```bash
+gemini extensions install https://github.com/vnext-vietlq/v-d2-workflow --ref main
+gemini extensions list
+```
 
-  ```bash
-  gemini extensions install https://github.com/obra/superpowers
-  ```
-
-- Update later:
-
-  ```bash
-  gemini extensions update superpowers
-  ```
+Tiện ích dùng [GEMINI.md](GEMINI.md) để nạp `using-superpowers` và hướng dẫn công cụ Gemini. Mở lại Gemini CLI sau khi cài.
 
 ### GitHub Copilot CLI
 
-- Register the marketplace:
+```bash
+copilot plugin marketplace add vnext-vietlq/v-d2-workflow
+copilot plugin marketplace list
+copilot plugin install superpowers@superpowers-custom
+```
 
-  ```bash
-  copilot plugin marketplace add obra/superpowers-marketplace
-  ```
+Kiểm tra tên kho tiện ích đã đăng ký ở bước hai. Nếu phiên bản của bạn hiển thị tên khác, dùng tên đó sau `@`. Xem [tài liệu Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing). Với Copilot trong VS Code, xem cách gắn theo dự án dưới đây.
 
-- Install the plugin:
+### Gắn kỹ năng theo dự án
 
-  ```bash
-  copilot plugin install superpowers@superpowers-marketplace
-  ```
+Dùng cách này nếu công cụ đọc được thư mục kỹ năng chứa tệp `SKILL.md`. Tải bản tùy chỉnh về một thư mục riêng, sau đó mở cửa sổ dòng lệnh tại **thư mục dự án cần dùng kỹ năng**, ví dụ `auto-cad`.
 
-### Grok Build CLI
+| Công cụ | Thư mục trong dự án |
+| --- | --- |
+| [Codex App / CLI](https://developers.openai.com/codex/skills/) | `.agents/skills` |
+| [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills` |
+| [GitHub Copilot trong VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | `.github/skills` |
+| [Windsurf / Devin Desktop](https://docs.windsurf.com/windsurf/cascade/skills) | `.agents/skills` |
+| [Grok Build CLI](https://docs.grok.com/build/agents-window/skills) | `.grok/skills` |
 
-Superpowers is available via the [official Grok plugin marketplace](https://github.com/xai-org/plugin-marketplace).
+Thay biến `target` theo bảng. Ví dụ tạo liên kết cho từng thư mục con, giữ nguyên kỹ năng riêng đã có. Dùng cả bộ vì các kỹ năng tham chiếu lẫn nhau và cần các thư mục `assets`, `references`, `scripts`.
 
-- Install the plugin from xAI's official marketplace:
+**Windows PowerShell**
 
-  ```bash
-  grok plugin install superpowers@xai-official --trust
-  ```
+```powershell
+$source = 'D:\VNEXT\v-d2-workflow\skills'
+$target = '.agents\skills'
+if (!(Test-Path -LiteralPath "$source\using-superpowers\SKILL.md")) { throw 'Kiểm tra lại đường dẫn bản sao' }
+New-Item -ItemType Directory -Path $target -Force | Out-Null
+Get-ChildItem -LiteralPath $source -Directory | ForEach-Object {
+    $dest = Join-Path $target $_.Name
+    if (Test-Path -LiteralPath $dest) {
+        Write-Warning "Đã tồn tại, bỏ qua $dest"
+    } else {
+        New-Item -ItemType Junction -Path $dest -Target $_.FullName | Out-Null
+    }
+}
+```
 
-- Or open the marketplace in the TUI, search for Superpowers, and install it:
+**macOS / Linux** — Chạy bằng Bash.
 
-  ```text
-  /marketplace
-  ```
+```bash
+(
+  source_dir="$HOME/src/v-d2-workflow/skills"
+  target=".agents/skills"
+  test -f "$source_dir/using-superpowers/SKILL.md" || { echo "Kiểm tra lại đường dẫn bản sao"; exit 1; }
+  mkdir -p "$target" || exit 1
+  for skill in "$source_dir"/*/; do
+    dest="$target/$(basename "$skill")"
+    if [ -e "$dest" ] || [ -L "$dest" ]; then
+      echo "Đã tồn tại, bỏ qua $dest"
+    else
+      ln -s "$skill" "$dest"
+    fi
+  done
+)
+```
 
-### Kimi Code
+Các liên kết trỏ tới đường dẫn trên máy cá nhân. Kiểm tra `git status` trước khi chọn tệp để tránh ghi các liên kết này vào Git. Giữ bản sao ở vị trí cũ. Nếu danh sách kỹ năng không xuất hiện, kiểm tra xem công cụ có cho phép đọc thư mục ngoài vùng làm việc hay không.
 
-Superpowers is available in Kimi Code's plugin marketplace.
+Nếu công cụ đọc `AGENTS.md`, có thể bổ sung đoạn sau vào hướng dẫn hiện có để nêu rõ cách chọn kỹ năng.
 
-- Open Kimi Code's plugin manager:
-
-  ```text
-  /plugins
-  ```
-
-- Go to `Marketplace` > `Superpowers` and install it.
-
-- Or install directly from this repository:
-
-  ```text
-  /plugins install https://github.com/obra/superpowers
-  ```
-
-- Detailed docs: [docs/README.kimi.md](docs/README.kimi.md)
+```markdown
+Khi bắt đầu công việc, đọc kỹ năng using-superpowers và chọn kỹ năng liên quan.
+Dùng screen-design cho màn hình, api-design cho từng API và qa-bug-report để ghi nhận lỗi.
+Ưu tiên quy ước và mẫu có sẵn của dự án. Khi chỉ rà soát, giữ nguyên tệp.
+```
 
 ### OpenCode
 
-OpenCode uses its own plugin install; install Superpowers separately even if you
-already use it in another harness.
+Gộp mục tương ứng vào cấu hình OpenCode hiện tại. Giữ nguyên các tiện ích đang dùng.
 
-- Tell OpenCode:
+**V1**
 
-  ```
-  Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md
-  ```
-
-- Detailed docs: [docs/README.opencode.md](docs/README.opencode.md)
-
-### Pi
-
-Install Superpowers as a Pi package from this repository:
-
-```bash
-pi install git:github.com/obra/superpowers
+```json
+{
+  "plugin": ["superpowers@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
+}
 ```
 
-For local development, run Pi with this checkout loaded as a temporary package:
+**V2 từ 2.0.4**
 
-```bash
-pi -e /path/to/superpowers
+```json
+{
+  "plugins": ["superpowers@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
+}
 ```
 
-The Pi package loads the Superpowers skills and a small extension that injects the `using-superpowers` bootstrap into every provider request (including after compaction). Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
+Nếu dùng đường dẫn trên máy trên V2, trỏ tới thư mục gốc chứa [index.js](index.js). Khởi động lại OpenCode. Xem thêm [cơ chế tích hợp](docs/README.opencode.md), lưu ý các ví dụ trong tài liệu gốc dùng địa chỉ kho của tác giả.
 
-### Qwen Code
+### Pi và OMP
 
-Qwen Code installs plugins from Claude Code marketplaces directly.
-
-- Install the plugin from this repository, and pick `superpowers` when prompted:
-
-  ```bash
-  qwen extensions install obra/superpowers
-  ```
-
-- Update later:
-
-  ```bash
-  qwen extensions update superpowers
-  ```
-
-### Hermes Agent
-
-Install Superpowers as a Hermes plugin from this repository:
+**Pi** — Cài gói từ Git bằng lệnh sau.
 
 ```bash
-hermes plugins install obra/superpowers --enable
+pi install git:github.com/vnext-vietlq/v-d2-workflow
 ```
 
-Restart any active Hermes sessions after installing. Note: Hermes has no
-post-compaction hook, so a very long session that compacts over its first
-turn loses the bootstrap — start a fresh session if skills stop triggering.
+Để thử trong một phiên, chạy `pi -e .` từ thư mục chứa bản sao. [Tiện ích Pi](.pi/extensions/superpowers.ts) nạp hướng dẫn khởi động vào các lần gọi mô hình.
 
-### Muse
+**OMP (Oh My Pi)** — Chạy từ dự án cần làm việc, truyền đường dẫn đến bộ kỹ năng cho phiên hiện tại.
 
-Superpowers is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-superpowers` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Cursor, and the other hook-based harnesses — no per-session opt-in.
+```powershell
+omp --skill="D:\VNEXT\v-d2-workflow\skills"
+```
 
-- Install from a local checkout:
+Trên macOS/Linux dùng `omp --skill="$HOME/src/v-d2-workflow/skills"`. Tùy chọn này nạp thư mục kỹ năng. Muốn dùng tiện ích Pi cần kiểm tra riêng khả năng tương thích của phiên bản OMP.
 
-  ```bash
-  muse plugins install ./
-  muse plugins approve superpowers
-  ```
+### Các công cụ khác
 
-  Or clone and install:
+Các lệnh dưới đây dựa trên cách tích hợp của Superpowers và dùng địa chỉ bản tùy chỉnh. Chạy trong cửa sổ dòng lệnh trừ khi có ghi chú khác.
 
-  ```bash
-  git clone https://github.com/obra/superpowers.git
-  muse plugins install ./superpowers
-  muse plugins approve superpowers
-  ```
+| Công cụ | Cách cài |
+| --- | --- |
+| Antigravity | `agy plugin install https://github.com/vnext-vietlq/v-d2-workflow` |
+| Devin CLI | `devin plugins install vnext-vietlq/v-d2-workflow` |
+| Factory Droid | `droid plugin marketplace add https://github.com/vnext-vietlq/v-d2-workflow` rồi `droid plugin install superpowers@superpowers-custom` |
+| Kimi Code | Trong phiên Kimi chạy `/plugins install https://github.com/vnext-vietlq/v-d2-workflow` |
+| Qwen Code | `qwen extensions install vnext-vietlq/v-d2-workflow` rồi chọn `superpowers` khi được hỏi |
+| Hermes Agent | `hermes plugins install vnext-vietlq/v-d2-workflow --enable` |
+| Muse | Từ thư mục chứa bản sao chạy `muse plugins install ./` rồi `muse plugins approve superpowers` để cho phép chạy lệnh khởi động |
 
-- Update later:
+Antigravity có thể nhận đủ kỹ năng nhưng bỏ qua lệnh khởi động dành cho công cụ khác. Với Hermes, nếu phiên dài mất hướng dẫn sau khi rút gọn ngữ cảnh, hãy mở phiên mới.
 
-  ```bash
-  muse plugins update superpowers
-  ```
+## Kiểm tra sau khi cài
 
-Restart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `brainstorming` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.
+Mở một phiên mới tại thư mục dự án. Gửi yêu cầu sau trong ô trò chuyện của AI, không chạy trong cửa sổ dòng lệnh.
 
-## The Basic Workflow
+> Dùng kỹ năng api-design để đọc mẫu thiết kế API. Cho tôi biết đường dẫn tệp đã đọc và các cột ở mục 9. Chỉ đọc, không sửa tệp.
 
-1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction. Small changes get a short design doc; projects get a written design document a builder could plan from.
+Nếu nạp đúng bản này, AI sẽ tìm được [mẫu thiết kế API](skills/api-design/assets/api-design-template.md) với hai cột **Message key** (khóa thông báo) và **Message lỗi** (nội dung lỗi). Kiểm tra cả đường dẫn để biết AI đang dùng bản nào khi máy có nhiều bản Superpowers.
 
-2. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks. Every task has exact file paths and verification steps.
+Để thử khả năng tự chọn kỹ năng, mở phiên mới trong một thư mục tạm và gửi:
 
-3. **using-git-worktrees** - Activates at execution start (after plan approval). Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
+> Tôi muốn làm ứng dụng quản lý công việc bằng React. Hãy cùng tôi làm rõ yêu cầu trước khi viết mã.
 
-4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
+Quan sát xem AI có gọi `brainstorming` và hỏi về những quyết định còn thiếu hay không. Gọi được một kỹ năng theo tên chỉ xác nhận AI có thể đọc kỹ năng đó.
 
-5. **test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
+## Hướng dẫn sử dụng
 
-6. **requesting-code-review** - Activates on whole branches, milestones, or before merging. Reviews against plan, reports issues by severity. Critical issues block progress.
+### Cách gửi yêu cầu
 
-7. **finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep), cleans up worktree.
+Bạn có thể mô tả việc cần làm bằng tiếng Việt. Nêu rõ **mục tiêu, phạm vi và điểm dừng**. Ví dụ, ba yêu cầu sau cho phép AI làm những việc khác nhau trên cùng một màn hình.
 
-**The agent checks for relevant skills before any task.** Mandatory workflows, not suggestions.
+| Bạn muốn | Nội dung có thể gửi cho AI |
+| --- | --- |
+| Tìm hiểu | Đọc màn hình đăng nhập và giải thích vì sao nút Đăng nhập bị khóa. Chỉ đọc, chưa sửa tệp. |
+| Viết tài liệu | Dùng `screen-design` để cập nhật phần điều kiện khóa nút trong thiết kế đăng nhập. Chỉ sửa tài liệu. |
+| Sửa lỗi | Sửa lỗi nút Đăng nhập vẫn bị khóa sau khi nhập đúng dữ liệu. Viết kiểm thử tái hiện lỗi, sửa mã và chạy lại. Chưa ghi nhận thay đổi vào Git. |
 
-## When Something Goes Wrong
+Khi muốn chỉ định kỹ năng, dùng tên trong bảng tra bên dưới. Chọn cách gọi mà công cụ hỗ trợ.
 
-Sometimes a session misbehaves: a skill fires when it shouldn't, stays silent when it should, or the agent ignores its plan, repeats work, or burns more tokens than you'd expect. Ask your coding agent to "figure out what went wrong with superpowers in this session" and it will invoke the **diagnosing-superpowers** skill. To examine an earlier session, name it: "figure out what went wrong with superpowers in session `<id>`".
+- **Claude Code** — Gõ `/`, chọn `/superpowers:screen-design` nếu có, rồi nhập yêu cầu. Ví dụ `/superpowers:screen-design Mô tả màn hình đăng nhập từ mã nguồn hiện tại.`
+- **Codex** — Gõ `$`, chọn `screen-design` trong danh sách gợi ý rồi nhập yêu cầu. Nếu có nhiều bản, kiểm tra tên nguồn cài đặt.
+- **Các công cụ khác** — Nếu công cụ đã nạp kỹ năng, có thể viết trực tiếp “Hãy dùng kỹ năng `screen-design` để mô tả màn hình đăng nhập”. Nếu AI không tìm thấy, xem [cách xử lý sự cố](#xử-lý-sự-cố).
 
-The skill reads the session transcript, reports what happened with line-level evidence, and, if you want, packages a scrubbed bundle for a bug report.
+### Làm một tính năng từ đầu đến cuối
 
-## Community
+Ví dụ dưới đây dùng tính năng tìm người dùng theo địa chỉ thư điện tử. Gửi từng bước trong cùng cuộc trò chuyện. Thay tên màn hình và quy tắc tìm kiếm bằng yêu cầu thực tế của dự án.
 
-Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of the folks at [Prime Radiant](https://primeradiant.com).
+**1. Làm rõ yêu cầu**
 
-- **Discord**: [Join us](https://discord.gg/35wsABTejz) for community support, questions, and sharing what you're building with Superpowers
-- **Issues**: https://github.com/obra/superpowers/issues
-- **Release announcements**: [Sign up](https://primeradiant.com/superpowers/) to get notified about new versions
+> Tôi muốn thêm tìm kiếm theo địa chỉ thư điện tử vào danh sách người dùng. Đọc thiết kế màn hình, API, mã nguồn và các lỗi QA liên quan. Tóm tắt hành vi hiện tại, đề xuất phương án và chỉ hỏi những điểm còn thiếu. Chưa sửa tệp.
 
-## What's Inside
+Kiểm tra xem AI đã xác định đúng màn hình, API và các quyết định cần bạn xác nhận chưa. Ví dụ, tìm gần đúng và tìm chính xác có thể cho kết quả khác nhau.
 
-### Skills Library
+**2. Chốt thiết kế và lập kế hoạch**
 
-**Testing**
-- **test-driven-development** - RED-GREEN-REFACTOR cycle (includes `writing-good-tests.md` reference)
+> Tôi chọn tìm gần đúng, không phân biệt chữ hoa và chữ thường. Khi thay đổi điều kiện, quay về trang đầu. Cập nhật các mục liên quan trong thiết kế màn hình và API, đánh dấu phần chưa triển khai. Lập kế hoạch kèm các trường hợp kiểm thử rồi dừng để tôi xem.
 
-**Debugging**
-- **systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
-- **verification-before-completion** - Ensure it's actually fixed
-- **diagnosing-superpowers** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
+Nếu đã có tài liệu, AI cần giữ mã màn hình và cập nhật đúng phần chịu ảnh hưởng. Chỉ tạo đặc tả riêng khi có quyết định chưa thuộc tài liệu nào.
 
-**Collaboration** 
-- **brainstorming** - Drawing out intent before building
-- **writing-plans** - Detailed implementation plans
-- **executing-plans** - Inline plan execution: one context, one final review
-- **dispatching-parallel-agents** - Concurrent subagent workflows
-- **requesting-code-review** - Pre-review checklist
-- **receiving-code-review** - Responding to feedback
-- **using-git-worktrees** - Parallel development branches
-- **finishing-a-development-branch** - Merge/PR decision workflow
-- **subagent-driven-development** - Fast iteration with single-pass task review (spec compliance + code quality)
+**3. Triển khai và kiểm thử**
 
-**Meta**
-- **writing-skills** - Create new skills following best practices (includes testing methodology)
-- **using-superpowers** - Introduction to the skills system
+> Tôi duyệt kế hoạch trên. Hãy triển khai, kiểm thử trường hợp nhập rỗng, khác chữ hoa thường, không có kết quả và chuyển trang. Sau đó đối chiếu mã với thiết kế. Báo rõ lệnh đã chạy, kết quả và phần chưa kiểm tra. Chưa đẩy mã lên máy chủ.
 
-## Philosophy
+**4. Rà soát trước khi tích hợp**
 
-- **Test-Driven Development** - Write tests first, always
-- **Systematic over ad-hoc** - Process over guessing
-- **Complexity reduction** - Simplicity as primary goal
-- **Evidence over claims** - Verify before declaring success
+> Rà soát toàn bộ thay đổi của tính năng tìm kiếm. Kiểm tra quyền truy cập, tham số gửi đi, cách hiển thị lỗi và ảnh hưởng tới nơi khác dùng chung API. Ghi rõ tệp, dòng và cách tái hiện từng vấn đề. Chưa sửa mã hay đăng nhận xét.
 
-Read [the original release announcement](https://blog.fsck.com/2025/10/09/superpowers/).
+### Viết thiết kế màn hình và API
 
-## Contributing
+| Loại tài liệu | Vị trí mặc định | Điều cần kiểm tra |
+| --- | --- | --- |
+| [Thiết kế màn hình](skills/screen-design/assets/screen-design-template.md) | `docs/specs/screens/<SCREEN-ID>.md` | Bảy mục A–G, quyền truy cập, khu vực nghiệp vụ, thao tác, dữ liệu vào và ra, trạng thái lỗi |
+| [Thiết kế API](skills/api-design/assets/api-design-template.md) | `docs/specs/apis/<nhóm>/<tên-thao-tác>.md` | Mười hai mục, phương thức, đường dẫn, `operationId`, phân quyền, kiểm tra dữ liệu và lỗi trả về |
 
-The general contribution process for Superpowers is below. Keep in mind that we don't generally accept contributions of new skills and that any updates to skills must work across all of the coding agents we support. We also don't accept agent-written PRs that fix issues filed by someone else unless a maintainer asked for one, even when you hit the same problem; add your report to the existing issue instead.
+AI ưu tiên vị trí, ngôn ngữ và mẫu có sẵn của dự án. Có thể yêu cầu viết lại từ mã hiện hành hoặc chỉ đối chiếu tài liệu.
 
-1. Fork the repository
-2. Switch to the 'dev' branch
-3. Create a branch for your work
-4. Follow the `writing-skills` skill for creating and testing new and modified skills
-5. Submit a PR, filling in every section of the pull request template, including the summary a human writes in their own words.
+> Dùng `screen-design` để viết thiết kế màn hình chi tiết dự án từ mã hiện tại. Với từng khu vực, nêu trường nào lấy từ API nào, khi nào được sửa và khi nào bị khóa. Nếu chưa có Figma, ghi rõ còn thiếu.
 
-Skill-behavior tests use the Quorum eval harness from [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
+> Dùng `api-design` để đối chiếu API đăng nhập với OpenAPI và mã xử lý. Tại mục 9, ghi mã lỗi, khóa thông báo, nội dung tiếng Việt và nơi hiển thị. Phân biệt dữ liệu máy chủ trả về với thông báo do ứng dụng tự dịch. Chưa rõ thì ghi câu hỏi, không tự đặt khóa.
 
-See `skills/writing-skills/SKILL.md` for the complete guide.
+### Ghi nhận và kiểm thử lại lỗi
 
-## Updating
+Ví dụ dưới đây dùng mã giả định `BUG-012`. Khi tạo báo cáo mới, để AI tìm lỗi trùng và cấp mã còn trống. Mặc định [bảng tổng hợp](skills/qa-bug-report/assets/bug-report-template.md) nằm ở `QA/bug-report.md`, [hồ sơ chi tiết](skills/qa-bug-report/assets/bug-detail-template.md) nằm ở `QA/BUG-012/README.md` và ảnh nằm trong thư mục `images/` bên cạnh.
 
-Superpowers updates are somewhat coding-agent dependent, but are often automatic.
+> Dùng `qa-bug-report` để ghi nhận lỗi đăng nhập. Sau khi nhập đúng thông tin, nút Đăng nhập vẫn bị khóa. Kiểm tra báo cáo trùng, ghi các bước tái hiện và đính kèm ảnh tôi cung cấp. Chỉ lưu trong dự án, chưa tạo phiếu VGate.
 
-## License
+| Trạng thái | Khi nào sử dụng |
+| --- | --- |
+| `new` | Lỗi mới hoặc vẫn tái hiện khi kiểm thử lại |
+| `fixed` | Đã kiểm tra bản sửa của lập trình viên, đang chờ QA |
+| `testing` | QA đang kiểm thử trên phiên bản chứa bản sửa |
+| `close` | QA đã xác nhận đạt, có ngày kiểm tra và bằng chứng |
+| `cancel` | Đã xác nhận hủy và ghi lý do, chẳng hạn trùng với lỗi khác |
 
-MIT License - see LICENSE file for details
+Khi đã biết rõ kết quả mong đợi, yêu cầu AI điều tra trực tiếp. Nếu thay đổi nghiệp vụ còn cần quyết định, hãy làm rõ trước khi sửa.
 
-## Visual companion telemetry
+> Điều tra BUG-012 theo thiết kế đã duyệt. Tái hiện lỗi, viết kiểm thử thất bại trước khi sửa rồi chạy lại. Nếu đã xác minh bản sửa, cập nhật trạng thái thành `fixed` ở cả hai tệp. Giữ nguyên bằng chứng ban đầu.
 
-Because skills and plugins don't provide any feedback to creators, we have no idea how many of you are using Superpowers. By default, the Prime Radiant logo on brainstorming's optional visual companion feature is loaded from our website. It includes the version of Superpowers in use. It does not include any details about your project, prompt, or coding agent. We don't see your clicks or anything about what you're building. This helps us have a rough idea of how many folks are using Superpowers and which version of Superpowers they're using. It's 100% optional. To disable this, set the environment variable `SUPERPOWERS_DISABLE_TELEMETRY` to any true value. Superpowers also honors Claude Code's `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` opt-outs.
+> Kiểm thử lại BUG-012 trên môi trường thử nghiệm có bản sửa. Ghi phiên bản, ngày, kết quả và bằng chứng. Nếu lỗi vẫn còn, chuyển về `new`. Nếu chưa truy cập được môi trường, giữ nguyên trạng thái và báo lý do.
+
+Dự án đang dùng hai cột **Đã fix** và **Đã test** có thể giữ cấu trúc cũ. Kiểm thử tự động của lập trình viên chưa đủ để xác nhận QA đã kiểm tra lại giao diện.
+
+### Làm việc với Git, GitLab và VGate
+
+Thay các mã và tên nhánh minh họa bằng giá trị thật. Xem [cấu hình dịch vụ](#cấu-hình-gitlab-và-vgate) trước khi truy cập từ xa.
+
+| Mục đích | Yêu cầu mẫu |
+| --- | --- |
+| Đọc phiếu VGate | Đọc phiếu VGate 1234, phân tích yêu cầu và các tệp liên quan. Chưa sửa mã hoặc đăng bình luận. |
+| Chuẩn bị thay đổi Git | Đề xuất tên nhánh và nội dung ghi nhận thay đổi cho phiếu VGate 1234. Chưa tạo nhánh. |
+| Ghi nhận thay đổi | Chỉ ghi nhận các thay đổi đã chọn cho phiếu 1234 trên nhánh hiện tại. Kiểm tra tác giả và danh sách tệp trước khi chạy `git commit`. Chưa đẩy lên máy chủ. |
+| Chuẩn bị yêu cầu hợp nhất | Soạn tiêu đề và mô tả yêu cầu hợp nhất trên GitLab từ nhánh hiện tại vào `develop`. Chỉ cho tôi xem bản nháp. |
+| Gửi yêu cầu hợp nhất | Đẩy nhánh hiện tại lên `origin` và tạo yêu cầu hợp nhất trên GitLab vào `develop` theo bản nháp đã duyệt. Chưa hợp nhất. |
+| Rà soát thay đổi | Đọc yêu cầu hợp nhất GitLab !42. Liệt kê lỗi theo mức độ ảnh hưởng, kèm vị trí và cách tái hiện. Chưa đăng nhận xét. |
+
+Mã `BUG-012` trong dự án và số phiếu VGate là hai định danh độc lập. Kỹ năng `gitlab-workflow` dành cho GitLab. Yêu cầu hợp nhất trên GitLab thường viết tắt là MR, trên GitHub là PR.
+
+### Tra cứu 21 kỹ năng
+
+| Kỹ năng | Khi nào dùng |
+| --- | --- |
+| [using-superpowers](skills/using-superpowers/SKILL.md) | Chọn kỹ năng phù hợp khi bắt đầu làm việc |
+| [brainstorming](skills/brainstorming/SKILL.md) | Làm rõ yêu cầu và cân nhắc các phương án |
+| [screen-design](skills/screen-design/SKILL.md) | Viết, cập nhật hoặc đối chiếu thiết kế màn hình |
+| [api-design](skills/api-design/SKILL.md) | Mô tả nghiệp vụ API và đối chiếu với đặc tả kỹ thuật |
+| [writing-plans](skills/writing-plans/SKILL.md) | Chia thiết kế đã duyệt thành các bước có thể kiểm tra |
+| [executing-plans](skills/executing-plans/SKILL.md) | Thực hiện kế hoạch trong cùng phiên |
+| [subagent-driven-development](skills/subagent-driven-development/SKILL.md) | Giao từng nhiệm vụ cho trợ lý phụ và rà soát kết quả |
+| [dispatching-parallel-agents](skills/dispatching-parallel-agents/SKILL.md) | Điều phối các nhiệm vụ độc lập có thể chạy song song |
+| [test-driven-development](skills/test-driven-development/SKILL.md) | Viết kiểm thử trước, sửa mã rồi kiểm tra lại |
+| [systematic-debugging](skills/systematic-debugging/SKILL.md) | Tái hiện lỗi và tìm nguyên nhân gốc |
+| [qa-bug-report](skills/qa-bug-report/SKILL.md) | Ghi nhận lỗi, bằng chứng và kết quả kiểm thử lại |
+| [verification-before-completion](skills/verification-before-completion/SKILL.md) | Xác minh kết quả trước khi báo hoàn thành |
+| [requesting-code-review](skills/requesting-code-review/SKILL.md) | Rà soát thay đổi và xác định rủi ro trước khi tích hợp |
+| [receiving-code-review](skills/receiving-code-review/SKILL.md) | Đối chiếu từng góp ý với mã và yêu cầu nghiệp vụ |
+| [using-git-branches](skills/using-git-branches/SKILL.md) | Đặt tên nhánh, chọn tệp và ghi nhận thay đổi |
+| [using-git-worktrees](skills/using-git-worktrees/SKILL.md) | Tạo thư mục làm việc Git riêng khi cần tách các nhánh |
+| [gitlab-workflow](skills/gitlab-workflow/SKILL.md) | Xem thay đổi, thảo luận và tạo yêu cầu hợp nhất trên GitLab |
+| [vgate-workflow](skills/vgate-workflow/SKILL.md) | Làm việc với phiếu VGate trên Redmine |
+| [finishing-a-development-branch](skills/finishing-a-development-branch/SKILL.md) | Kiểm tra nhánh trước khi hợp nhất hoặc bàn giao |
+| [diagnosing-superpowers](skills/diagnosing-superpowers/SKILL.md) | Điều tra một phiên AI dùng sai hoặc bỏ qua kỹ năng |
+| [writing-skills](skills/writing-skills/SKILL.md) | Tạo, sửa và kiểm thử hành vi của kỹ năng |
+
+### Xử lý sự cố
+
+| Hiện tượng | Cách kiểm tra |
+| --- | --- |
+| Không tìm thấy kỹ năng | Mở phiên mới, kiểm tra thư mục cài có chứa `<tên-kỹ-năng>/SKILL.md` và công cụ được phép đọc đường dẫn đích. |
+| Có `brainstorming` nhưng thiếu `qa-bug-report` | Kiểm tra nguồn cài đặt. Bản gốc và bản tùy chỉnh có cùng tên tiện ích `superpowers`. |
+| Gọi đích danh được nhưng AI không tự chọn | Kiểm tra `using-superpowers` và quyền chạy lệnh khởi động. Nếu chỉ gắn thư mục, xem [hướng dẫn cho từng dự án](#gắn-kỹ-năng-theo-dự-án). |
+| AI chọn sai quy trình | Yêu cầu “Dùng `diagnosing-superpowers` để tìm chỗ phiên này đi sai quy trình, dẫn bằng chứng và đề xuất cách khắc phục”. Kiểm tra dữ liệu nhạy cảm trước khi chia sẻ bản ghi. |
+
+## Cấu hình GitLab và VGate
+
+Chỉ cần cấu hình dịch vụ bạn sử dụng. Các chương trình kiểm tra tài liệu và kết nối dịch vụ dùng Python 3.10+.
+
+| Nhu cầu | Chuẩn bị |
+| --- | --- |
+| Git trên máy | Git và danh tính `user.name`, `user.email` đúng với kho mã nguồn |
+| GitLab từ xa | Git, `glab` đã đăng nhập. Với GitLab tự quản, thêm tên máy chủ tin cậy vào `FORGE_GITLAB_HOSTS` theo [hướng dẫn GitLab](skills/gitlab-workflow/references/script-contract.md) |
+| VGate / Redmine | Cấu hình cùng lúc `REDMINE_URL`, `REDMINE_TOKEN` và `REDMINE_PROJECT` theo [hướng dẫn VGate](skills/vgate-workflow/references/configuration-and-api.md) |
+
+Không đưa mã truy cập bí mật vào yêu cầu gửi cho AI, tệp được Git theo dõi hoặc ảnh chụp. Việc đọc báo cáo trên máy không tự đăng nội dung lên hệ thống ngoài.
+
+## Cập nhật
+
+- Claude Code dùng `/plugin marketplace update superpowers-custom` rồi cập nhật tiện ích trong `/plugin`.
+- Codex CLI dùng `codex plugin marketplace upgrade superpowers-dev` để làm mới kho tiện ích từ Git. Kiểm tra lại tiện ích đã cài bằng `codex plugin list`.
+- Gemini CLI dùng `gemini extensions update superpowers`. Devin CLI dùng `devin plugins update superpowers`. Qwen Code dùng `qwen extensions update superpowers`. Muse dùng `muse plugins update superpowers`.
+- Nếu liên kết tới bản sao, chạy `git pull --ff-only` trong bản sao trên nhánh `main`. Chạy lại bước gắn thư mục khi có kỹ năng mới. Với tiện ích lưu bản sao trong bộ nhớ đệm, cập nhật qua trình quản lý tiện ích của công cụ.
+
+Mở phiên mới và lặp lại bước kiểm tra. Xem [ghi chú phát hành của dự án gốc](RELEASE-NOTES.md) và [hướng dẫn riêng của bản tùy chỉnh](CUSTOM.md).
+
+## Đóng góp và giấy phép
+
+Đọc [AGENTS.md](AGENTS.md) và [mẫu PR](.github/PULL_REQUEST_TEMPLATE.md) trước khi đóng góp. Khi sửa hành vi của kỹ năng, dùng [writing-skills](skills/writing-skills/SKILL.md) và kiểm thử trước/sau. Xem [hướng dẫn kiểm thử](docs/testing.md). Các tùy chỉnh của bản tùy chỉnh được duy trì riêng. [Superpowers gốc](https://github.com/obra/superpowers) do Jesse Vincent và cộng đồng phát triển theo [giấy phép MIT](LICENSE).
+
+**Quyền riêng tư.** Công cụ minh họa tùy chọn của `brainstorming` mặc định tải logo Prime Radiant từ trang web bên ngoài kèm phiên bản Superpowers. Đặt `SUPERPOWERS_DISABLE_TELEMETRY=1` để tắt. Công cụ cũng tôn trọng `DISABLE_TELEMETRY` và `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` của Claude Code.
