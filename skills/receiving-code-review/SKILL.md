@@ -29,7 +29,7 @@ A user asking to fix the feedback authorizes necessary local fixes and verificat
 
 After a fix, record the actual revision and checks. “Fixed locally” does not mean committed, pushed, deployed, or fixed in the remote head. Re-read changed source before answering an outdated thread. Do not commit, push or change request status as a side effect.
 
-When the project has a design owner (see `superpowers:using-superpowers`), run its design discovery
+When the project has a design owner (see `v-d2-workflow:using-superpowers`), run its design discovery
 before screen or common fixes, against the approved requirement and baseline. After each accepted fix, recompute
 affected screens and run that owner's doc-sync, then re-review code/design at the
 new coherent snapshot before reporting fixed. The previous sync evidence is stale

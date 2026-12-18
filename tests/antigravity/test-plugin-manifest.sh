@@ -34,8 +34,8 @@ for field in ["name", "description", "displayName", "logo",
     if not manifest.get(field):
         fail(f"manifest field {field!r} is missing or empty")
 
-if manifest["name"] != "superpowers":
-    fail(f"name must be 'superpowers', got {manifest['name']!r}")
+if manifest["name"] != "v-d2-workflow":
+    fail(f"name must be 'v-d2-workflow', got {manifest['name']!r}")
 if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", manifest["name"]):
     fail("name is not kebab-case")
 

@@ -25,14 +25,14 @@ Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it h
 
 ## Skill Priority
 
-**Design and QA.** For screen behavior or shared UI consumers invoke `superpowers:screen-design`, for endpoint behavior invoke `superpowers:api-design`, and for QA reports or retesting invoke `superpowers:qa-bug-report`. Follow the [documentation handoff](references/documentation.md) across planning, implementation, review and completion. Load only applicable skills. The "project design owner" is the project's own screen skill (e.g. `fe-project-conventions` with `references/detail-design.md`) or existing screen documentation rules. Honor its discovery and final sync even when planning is skipped. Without local rules use skill defaults for requested documents.
+**Design and QA.** For screen behavior or shared UI consumers invoke `v-d2-workflow:screen-design`, for endpoint behavior invoke `v-d2-workflow:api-design`, and for QA reports or retesting invoke `v-d2-workflow:qa-bug-report`. Follow the [documentation handoff](references/documentation.md) across planning, implementation, review and completion. Load only applicable skills. The "project design owner" is the project's own screen skill (e.g. `fe-project-conventions` with `references/detail-design.md`) or existing screen documentation rules. Honor its discovery and final sync even when planning is skipped. Without local rules use skill defaults for requested documents.
 
 **Project domain and quality skills.** Projects may also ship domain owner skills (for example `fe-*` for frontend, `be-*` for backend) and quality gates (for example `fe-quality-gate`, `be-quality-gate`). Where skills here say "the project's quality gate" or "domain owner skills", load the ones the project has for the files the change touches; when it has none, use the commands in the project's instructions.
 
 When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
 
-- "Let's build X" → superpowers:brainstorming first, then implementation skills.
-- "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
+- "Let's build X" → v-d2-workflow:brainstorming first, then implementation skills.
+- "Fix this bug" → v-d2-workflow:systematic-debugging first, then domain skills.
 
 ## Red Flags
 

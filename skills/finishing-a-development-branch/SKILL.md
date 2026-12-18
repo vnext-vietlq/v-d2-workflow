@@ -17,7 +17,7 @@ Include applicable design sync results and outstanding QA retests in the local h
 
 ## Step 1: Verify Tests
 
-Before saying implementation is complete, when the project has a design owner (see `superpowers:using-superpowers`) and the change touches a screen or common code with screen consumers, pass its design completion gate.
+Before saying implementation is complete, when the project has a design owner (see `v-d2-workflow:using-superpowers`) and the change touches a screen or common code with screen consumers, pass its design completion gate.
 When that gate applies, verify affected code/design/images travel in the same requested integration snapshot, including ignore/index checks. Re-run doc-sync after conflict resolution that changes behavior. Pending design permits an honest draft/keep-branch status, not a completion claim. Doc-sync itself authorizes no commit, push or merge.
 
 For any requested staging or commit, use [using-git-branches](../using-git-branches/SKILL.md) first; it owns ticket validation and commit scope. Reuse checks that remain valid for the current changes. Confirm the Git hosting provider from project instructions and the git remote; if `frontend-bootstrap.json` exists, use it as a secondary source (`options.gitProvider`). Use the provider's term for the integration: Merge Request (MR) on GitLab, Pull Request (PR) on GitHub. Use the verified remote hostname. Provider selection alone does not authorize any remote action. Do not repeat an approval already given for the same concrete action; ask only for missing scope or base information.
@@ -37,7 +37,7 @@ git rev-parse --git-dir
 git rev-parse --git-common-dir
 ```
 
-- If the Git directory differs from the common directory, this is a linked worktree. If `superpowers:using-git-worktrees` created it for this work (it lives under `.worktrees/` or `worktrees/`), continue: after the chosen action completes, remove it from the main checkout with `git worktree remove <path>` and `git worktree prune`, never `--force`. If removal is refused because of files that exist only there, show them and ask. Any other linked worktree belongs to someone else: stop and report, and do not remove, detach, or modify it.
+- If the Git directory differs from the common directory, this is a linked worktree. If `v-d2-workflow:using-git-worktrees` created it for this work (it lives under `.worktrees/` or `worktrees/`), continue: after the chosen action completes, remove it from the main checkout with `git worktree remove <path>` and `git worktree prune`, never `--force`. If removal is refused because of files that exist only there, show them and ask. Any other linked worktree belongs to someone else: stop and report, and do not remove, detach, or modify it.
 - If the current branch is unnamed, stop and ask how the user wants to preserve the commits.
 - If the tree is dirty, list the exact paths and ask how to preserve them. Do not stash, commit, discard, or move them without instruction.
 

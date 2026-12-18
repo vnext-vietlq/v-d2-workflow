@@ -1,6 +1,6 @@
 # Flowcharts in Skills
 
-Part of superpowers:writing-skills.
+Part of v-d2-workflow:writing-skills.
 
 ## Flowchart Usage
 

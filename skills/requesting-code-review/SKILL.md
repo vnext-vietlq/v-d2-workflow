@@ -28,7 +28,7 @@ For MR review, also use `list-discussions` to read existing comments and replies
 
 ## Analyze findings
 
-For screen or common impact, when the project has a design owner (see `superpowers:using-superpowers`), use its review snapshot gate.
+For screen or common impact, when the project has a design owner (see `v-d2-workflow:using-superpowers`), use its review snapshot gate.
 Collect affected IDs, full business sections and consumer coverage at the same snapshot
 as code through the existing source/tree reader. Compare approved requirement ↔ code ↔
 design, including images. Missing or newer-only designs are evidence gaps; do not use

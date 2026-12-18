@@ -1,15 +1,19 @@
 {
   "schemaVersion": 1,
-  "name": "superpowers",
-  "displayName": "Superpowers",
-  "version": "7.1.0",
-  "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
+  "name": "v-d2-workflow",
+  "displayName": "V-D2 Workflow",
+  "version": "7.1.0-custom.1",
+  "description": "V-D2 Workflow: screen and API design, QA, GitLab and VGate workflows built on Superpowers.",
   "compat": {
     "source": "native",
     "manifestDir": ".muse-plugin"
   },
   "capabilities": {
     "skills": [
+      {
+        "id": "api-design",
+        "path": "skills/api-design/SKILL.md"
+      },
       {
         "id": "brainstorming",
         "path": "skills/brainstorming/SKILL.md"
@@ -31,12 +35,24 @@
         "path": "skills/finishing-a-development-branch/SKILL.md"
       },
       {
+        "id": "gitlab-workflow",
+        "path": "skills/gitlab-workflow/SKILL.md"
+      },
+      {
+        "id": "qa-bug-report",
+        "path": "skills/qa-bug-report/SKILL.md"
+      },
+      {
         "id": "receiving-code-review",
         "path": "skills/receiving-code-review/SKILL.md"
       },
       {
         "id": "requesting-code-review",
         "path": "skills/requesting-code-review/SKILL.md"
+      },
+      {
+        "id": "screen-design",
+        "path": "skills/screen-design/SKILL.md"
       },
       {
         "id": "subagent-driven-development",
@@ -51,6 +67,10 @@
         "path": "skills/test-driven-development/SKILL.md"
       },
       {
+        "id": "using-git-branches",
+        "path": "skills/using-git-branches/SKILL.md"
+      },
+      {
         "id": "using-git-worktrees",
         "path": "skills/using-git-worktrees/SKILL.md"
       },
@@ -61,6 +81,10 @@
       {
         "id": "verification-before-completion",
         "path": "skills/verification-before-completion/SKILL.md"
+      },
+      {
+        "id": "vgate-workflow",
+        "path": "skills/vgate-workflow/SKILL.md"
       },
       {
         "id": "writing-plans",

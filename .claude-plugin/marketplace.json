@@ -1,14 +1,13 @@
 {
-  "name": "superpowers-custom",
-  "description": "Local fork of Superpowers with GitLab, VGate and project-aware workflow rules",
+  "name": "vnext",
+  "description": "VNEXT plugin marketplace",
   "owner": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "vnext-vietlq"
   },
   "plugins": [
     {
-      "name": "superpowers",
-      "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
+      "name": "v-d2-workflow",
+      "description": "V-D2 Workflow: screen and API design, QA, GitLab and VGate workflows built on Superpowers.",
       "version": "7.1.0-custom.1",
       "source": "./",
       "author": {

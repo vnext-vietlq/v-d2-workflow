@@ -5,7 +5,7 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 # Test-Driven Development (TDD)
 
-When the project has a design owner (see `superpowers:using-superpowers`), run its before-code design discovery before screen or common code. Derive behavior tests from evidenced requirements and design, including API mapping and validation boundaries. Do not test skill sentence matches as proof the workflow works.
+When the project has a design owner (see `v-d2-workflow:using-superpowers`), run its before-code design discovery before screen or common code. Derive behavior tests from evidenced requirements and design, including API mapping and validation boundaries. Do not test skill sentence matches as proof the workflow works.
 
 Use approved screen actions, API failure cases and QA reproduction steps as test inputs. Passing developer tests alone leaves independent QA retesting pending.
 

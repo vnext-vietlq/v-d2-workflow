@@ -23,7 +23,7 @@ If you haven't run the verification command in this message, you cannot claim it
 
 ## The Gate Function
 
-When the project has a design owner (see `superpowers:using-superpowers`) and the work touches screens or common code with screen consumers, first evaluate the owner's design completion contract against final source, including feedback fixes. Report IDs, files and headings patched or checked with no change (with reasons), consumer coverage and design image status. Keep structural checks distinct from semantic requirement/code/design review; no command or prose-matching test alone proves that consistency. Missing or stale affected design, or an unresolved core discrepancy, prevents a completion claim.
+When the project has a design owner (see `v-d2-workflow:using-superpowers`) and the work touches screens or common code with screen consumers, first evaluate the owner's design completion contract against final source, including feedback fixes. Report IDs, files and headings patched or checked with no change (with reasons), consumer coverage and design image status. Keep structural checks distinct from semantic requirement/code/design review; no command or prose-matching test alone proves that consistency. Missing or stale affected design, or an unresolved core discrepancy, prevents a completion claim.
 
 Choose verification commands with the project's quality gate skills for the touched files (for example `fe-quality-gate` for frontend, `be-quality-gate` for backend); without them, use the commands in the project's instructions.
 
