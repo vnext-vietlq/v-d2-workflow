@@ -91,7 +91,32 @@ def read_contract(source, errors, warnings):
     return by_path, by_id
 
 
+def check_messages(file, text, errors, warnings):
+    """Check default error tables while allowing project-specific legacy layouts."""
+    section = re.search(r"^## +9\..*?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not section:
+        return
+    columns = None
+    for line in section[1].splitlines():
+        if not line.strip().startswith("|"):
+            columns = None
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if columns is None:
+            columns = {name: i for i, name in enumerate(cells)}
+            if not {"Message key", "Message lỗi"} <= columns.keys():
+                warnings.append(f"{file}: verify Message key and Message lỗi in legacy section 9")
+                columns = {}
+            continue
+        if all(re.fullmatch(r":?-+:?", c) for c in cells):
+            continue
+        for name in ("Message key", "Message lỗi"):
+            if name in columns and (columns[name] >= len(cells) or not cells[columns[name]]):
+                errors.append(f"{file}: missing {name} in section 9 ({cells[0]})")
+
+
 def inspect_doc(file, text, errors, warnings):
+    check_messages(file, text, errors, warnings)
     title = re.search(r"^# +`?([A-Z]+) (/[^\s`]*)`?(?:\s|$)", text, re.M)
     endpoint = None
     if title and title[1].lower() in METHODS:

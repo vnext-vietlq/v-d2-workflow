@@ -58,15 +58,57 @@ Home
         self.save('☑ Đã fix')
         self.check()
 
-    def test_report_from_templates(self):
+    def from_templates(self, status='new', result='', index_status=None):
         assets = SKILLS / 'qa-bug-report/assets'
         for dest, name in [(self.index, 'bug-report'), (self.detail, 'bug-detail')]:
             text = (assets / (name + '-template.md')).read_text(encoding='utf8')
             text = text.replace('<liên kết tới BUG-XXX>', '[BUG-001](./BUG-001/README.md)')
             text = text.replace('BUG-XXX', 'BUG-001').replace('<nhãn>', 'FE').replace('<mức độ>', 'High')
+            if dest == self.index:
+                self.assertIn('| Status |', text)
+                text = text.replace('| new |', f'| {index_status or status} |')
+            else:
+                self.assertIn('**Status:** new', text)
+                text = text.replace('**Status:** new', '**Status:** ' + status)
+                if result:
+                    text = text.replace('Ngày test lại:** —', 'Ngày test lại:** 2026-01-01')
+                    text = text.replace('Kết quả:** —', 'Kết quả:** ' + result)
             dest.write_text(text, encoding='utf8')
+
+    def test_report_from_templates(self):
+        self.from_templates()
         self.check()
         self.check(links=True)
+
+    def test_default_statuses(self):
+        for status in ('new', 'fixed', 'testing', 'cancel'):
+            with self.subTest(status=status):
+                self.from_templates(status)
+                self.check()
+
+    def test_close_requires_pass(self):
+        for result in ('', 'FAIL', 'BLOCKED', 'PASS'):
+            with self.subTest(result=result):
+                self.from_templates('close', result)
+                self.check(result == 'PASS')
+
+    def test_failed_retest_reopens(self):
+        self.from_templates('testing', 'FAIL')
+        self.check(False)
+        self.from_templates('new', 'FAIL')
+        self.check()
+
+    def test_status_mismatch(self):
+        self.from_templates('testing', index_status='fixed')
+        self.check(False)
+        self.from_templates('closed', 'PASS')
+        self.check(False)
+
+    def test_mixed_detail_rejected(self):
+        self.from_templates()
+        text = self.detail.read_text(encoding='utf8')
+        self.detail.write_text(text.replace('**Status:** new', '**Status:** new\n- **Đã fix:** ☐ Chưa'), encoding='utf8')
+        self.check(False)
 
     def test_duplicate_index_or_missing_detail(self):
         self.index.write_text(self.index.read_text(encoding='utf8') * 2, encoding='utf8')

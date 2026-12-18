@@ -42,7 +42,7 @@
 
 ## 6. Logic xử lý
 
-1. <Điều kiện đầu vào và thứ tự kiểm tra>
+1. <Điều kiện đầu vào, thứ tự kiểm tra và mã lỗi tương ứng ở mục 9>
 2. <Thao tác nghiệp vụ, thay đổi dữ liệu và tác động liên quan>
 3. <Kết quả và điều kiện hoàn tất>
 
@@ -50,7 +50,7 @@
 
 | Tầng | Đối tượng | Quy tắc | Khi vi phạm |
 |---|---|---|---|
-| <tầng> | <field hoặc trạng thái> | <quy tắc> | <hành vi> |
+| <tầng> | <field hoặc trạng thái> | <quy tắc> | <hành vi và mã lỗi ở mục 9 nếu trả lỗi cho client> |
 
 ## 8. Xử lý lỗi
 
@@ -60,9 +60,11 @@
 
 ## 9. Lỗi trả ra cho client
 
-| HTTP | Mã lỗi | Điều kiện | Cách client xử lý và nguồn |
-|---|---|---|---|
-| <status> | <mã đã xác minh> | <tình huống> | <hiển thị, i18n> |
+<Cấu trúc lỗi và tên trường thực tế trong response. Phân biệt dữ liệu API trả về với nội dung client tự dịch.>
+
+| HTTP | Mã lỗi | Message key | Message lỗi | Điều kiện | Cách client xử lý và nguồn |
+|---|---|---|---|---|---|
+| <status> | <errorCode đã xác minh> | <key và nguồn API hoặc i18n> | <nội dung chính xác theo locale, gồm biến thay thế> | <tình huống> | <vị trí hiển thị, fallback và nguồn xác minh> |
 
 ## 10. Kiểm chứng
 

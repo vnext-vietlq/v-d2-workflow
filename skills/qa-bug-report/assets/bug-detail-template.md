@@ -4,8 +4,7 @@
 - **Mức độ:** <mức độ>
 - **Màn hình:** <SCREEN-ID, khu vực hoặc API/job>
 - **Đợt phát hiện:** <ngày, đợt, build>
-- **Đã fix:** ☐ Chưa
-- **Đã test:** ☐ Chưa
+- **Status:** new
 
 ## Bước tái hiện
 
@@ -33,3 +32,7 @@
 - **Ngày test lại:** —
 - **Kết quả:** —
 - **Evidence sau fix:** —
+
+## Lịch sử xử lý
+
+<Ngày, thay đổi trạng thái, lý do, phiên bản và bằng chứng liên quan>

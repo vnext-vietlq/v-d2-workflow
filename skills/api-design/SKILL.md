@@ -31,6 +31,6 @@ python -B <skills>/api-design/scripts/validate_api.py DIRECTORY [--contract PATH
 python -B <skills>/using-superpowers/scripts/check_doc_links.py ROOT DIRECTORY
 ```
 
-Use the first check on default-format directories. It compares numbered headings and operation identities only. Exit 1 signals errors. Inspect warnings for missing coverage, legacy files and designs outside the contract. With no contract, skip the option and report that comparison was unavailable. Use project tools and manual checks for other formats, schema semantics and links to code.
+Use the first check on default-format directories. It checks numbered headings, operation identities and populated message columns in section 9 error tables. Manually verify exact message keys and localized text against sources. Exit 1 signals errors. Inspect warnings for missing coverage, legacy files and designs outside the contract. With no contract, skip the option and report that comparison was unavailable. Use project tools and manual checks for other formats, schema semantics and links to code.
 
 Report `updated`, `checked-no-change`, `not-applicable` (no API impact), `pending` or `blocked` per affected design, with paths, sections, unresolved differences, checks actually run and missing evidence. A stale affected design or unresolved core contract conflict prevents claiming full synchronization.

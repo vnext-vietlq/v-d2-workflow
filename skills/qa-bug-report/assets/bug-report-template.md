@@ -4,6 +4,6 @@
 
 - **Môi trường:** <môi trường, phiên bản, cấu hình, dữ liệu mẫu đã lọc>
 
-| Mã | Nhãn | Mức độ | Đã fix | Đã test | Màn hình | Tóm tắt |
-| --- | --- | --- | :---: | :---: | --- | --- |
-| <liên kết tới BUG-XXX> | <nhãn> | <mức độ> | ☐ Chưa | ☐ Chưa | <phạm vi> | <hiện tượng> |
+| Mã | Nhãn | Mức độ | Status | Màn hình | Tóm tắt |
+| --- | --- | --- | :---: | --- | --- |
+| <liên kết tới BUG-XXX> | <nhãn> | <mức độ> | new | <phạm vi> | <hiện tượng> |

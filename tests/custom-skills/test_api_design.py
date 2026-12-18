@@ -43,10 +43,29 @@ class ApiDesign(unittest.TestCase):
 
     def test_filled_endpoint_template(self):
         template = (SKILL / "assets/api-design-template.md").read_text(encoding="utf8")
+        errors = template.split("## 9.")[1].split("## 10.")[0]
+        self.assertIn("| Message key | Message lỗi |", errors)
         template = template.replace("<METHOD> <path>", "GET /pets/{id}").replace("<operationId>", "getPet")
         template = template.replace("<nhóm API>", "pets")
         self.file.write_text(re.sub(r"<[^>\n]+>", "Example", template), encoding="utf8")
         self.assertEqual(self.check('{"paths":{"/pets/{id}":{"get":{"operationId":"getPet"}}}}')["matched"], 1)
+
+    def test_message_mapping_in_section_nine(self):
+        table = ("| HTTP | Mã lỗi | Message key | Message lỗi | Điều kiện | Cách client xử lý và nguồn |\n"
+                 "|---|---|---|---|---|---|\n"
+                 "| 400 | INVALID_EMAIL | validation.email | Email không hợp lệ | Sai định dạng | Form |\n")
+        for missing in ("validation.email", "Email không hợp lệ", None):
+            with self.subTest(missing=missing):
+                rows = table.replace(missing, "") if missing else table
+                self.file.write_text(self.body.replace("## 10.", rows + "## 10."), encoding="utf8")
+                result = self.check(fail=bool(missing))
+                if missing:
+                    self.assertIn("Message", str(result["errors"]))
+
+    def test_legacy_error_table_warns(self):
+        table = "| HTTP | Mã lỗi | Điều kiện |\n|---|---|---|\n| 400 | INVALID_EMAIL | Invalid |\n"
+        self.file.write_text(self.body.replace("## 10.", table + "## 10."), encoding="utf8")
+        self.assertIn("Message key", str(self.check()["warnings"]))
 
     def test_yaml_and_reference(self):
         contract = "paths:\n  '/pets/{id}':\n    get:\n      operationId: getPet\n"

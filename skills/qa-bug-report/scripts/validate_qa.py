@@ -6,6 +6,7 @@ import re
 
 ID = re.compile(r'BUG-(\d{3,})')
 IMAGE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
+STATUSES = {'new', 'fixed', 'testing', 'close', 'cancel'}
 
 
 def reserve(folder):
@@ -37,7 +38,7 @@ def validate(folder, errors, warnings):
         cells = re.split(r'(?<!\\)\|', line.strip().strip('|'), maxsplit=6)
         cells = [cell.strip().strip(chr(96)) for cell in cells]
         match = re.fullmatch(r'\[(BUG-\d{3,})\]\((?:\./)?\1/README\.md\)', cells[0])
-        if not match or len(cells) != 7:
+        if not match or len(cells) not in (6, 7):
             errors.append('Malformed bug row or link: ' + cells[0])
             continue
         key = match[1]
@@ -57,26 +58,45 @@ def validate(folder, errors, warnings):
         text = path.read_text(encoding='utf-8-sig')
         if not re.search(r'^# ' + key + r'\s+\S', text, re.M):
             errors.append(key + ': heading mismatch')
-        metadata = dict(re.findall(r'^- \*\*([^*]+):\*\*[ \t]*(.*)$', text, re.M))
-        _, label, severity, fix, test, _, _ = rows[key]
-        for name, value in [('Nhãn', label), ('Mức độ', severity), ('Đã fix', fix), ('Đã test', test)]:
+        header = text.partition('\n## ')[0]
+        fields = re.findall(r'^- \*\*([^*]+):\*\*[ \t]*(.*)$', header, re.M)
+        metadata = dict(fields)
+        row = rows[key]
+        label, severity = row[1:3]
+        expected = [('Nhãn', label), ('Mức độ', severity)]
+        if len(row) == 6:
+            status = row[3]
+            expected.append(('Status', status))
+            if status not in STATUSES:
+                errors.append(key + ': invalid status')
+            if 'Đã fix' in metadata or 'Đã test' in metadata or sum(name == 'Status' for name, _ in fields) != 1:
+                errors.append(key + ': expected one Status field without legacy checkboxes')
+        else:
+            # Keep project-owned checkbox documents readable without rewriting them.
+            fix, test = row[3:5]
+            expected.extend([('Đã fix', fix), ('Đã test', test)])
+            if ('Status' in metadata or fix not in ('☐ Chưa', '☑ Đã fix')
+                    or test not in ('☐ Chưa', '☑ Đã test') or (test == '☑ Đã test' and fix != '☑ Đã fix')):
+                errors.append(key + ': invalid legacy status')
+            status = 'close' if test == '☑ Đã test' else None
+        for name, value in expected:
             actual = metadata.get(name, '').strip(chr(96))
             if not value or not (actual == value or (name.startswith('Đã ') and actual.startswith(value + ' '))):
                 errors.append(key + ': inconsistent ' + name)
         if severity not in ('Critical', 'High', 'Medium', 'Low'):
             errors.append(key + ': unknown severity')
-        if fix not in ('☐ Chưa', '☑ Đã fix') or test not in ('☐ Chưa', '☑ Đã test'):
-            errors.append(key + ': invalid status')
         _, heading, retest = text.partition('## Kiểm chứng sau fix')
         if not heading:
             errors.append(key + ': missing re-test section')
-        if test == '☑ Đã test':
-            retest = re.split(r'^## ', retest, maxsplit=1, flags=re.M)[0]
-            if (fix != '☑ Đã fix' or not re.search(r'Ngày test lại:\*\*\s*\d', retest)
-                    or re.findall(r'Kết quả:\*\*[ \t]*\**(\w+)', retest) != ['PASS']):
-                errors.append(key + ': tested without fix, dated PASS or matching re-test')
+        retest = re.split(r'^## ', retest, maxsplit=1, flags=re.M)[0]
+        outcomes = re.findall(r'Kết quả:\*\*[ \t]*\**(\w+)', retest)
+        if status == 'close':
+            if not re.search(r'Ngày test lại:\*\*[ \t]*\d', retest) or outcomes != ['PASS']:
+                errors.append(key + ': close requires a dated PASS in the current re-test')
             if not IMAGE.search(retest):
                 warnings.append(key + ': verify non-image re-test evidence and coverage manually')
+        elif status and ('PASS' in outcomes or ('FAIL' in outcomes and status != 'new')):
+            errors.append(key + ': current re-test outcome conflicts with Status')
         for target in IMAGE.findall(text):
             image = (path.parent / target).resolve()
             if not image.is_relative_to(folder) or not image.is_file():
