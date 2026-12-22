@@ -5,7 +5,7 @@ Use only when the user or applicable instructions authorize delegation. Otherwis
 Provide the reviewer:
 
 - User requirements/acceptance criteria and intended behavior.
-- With a project design owner (see `superpowers:using-superpowers`): affected screen IDs, design paths/business sections, common-consumer coverage and image status at the exact code snapshot; apply the owner's design review gate.
+- With a project design owner (see `v-d2-workflow:using-superpowers`): affected screen IDs, design paths/business sections, common-consumer coverage and image status at the exact code snapshot; apply the owner's design review gate.
 - Requested mode, exact repository/request identity, context path, head/base/diff-base revision and scope.
 - Coverage/exclusions, source read access through the installed Forge CLI and relevant tests already run.
 - [Findings contract](references/findings-contract.md) and [domain review routing](references/domain-review.md).

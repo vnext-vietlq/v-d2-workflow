@@ -1,11 +1,11 @@
 {
-  "name": "superpowers-dev",
+  "name": "vnext",
   "interface": {
-    "displayName": "Superpowers Dev"
+    "displayName": "VNEXT"
   },
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "v-d2-workflow",
       "source": {
         "source": "url",
         "url": "./"

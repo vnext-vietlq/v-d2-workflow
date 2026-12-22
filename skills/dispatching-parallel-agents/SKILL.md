@@ -48,7 +48,7 @@ digraph when_to_use {
 
 ### 1. Identify Independent Domains
 
-When the project has a design owner (see `superpowers:using-superpowers`), apply its shared-edit rule: tasks touching the same screen ID share a design file even if their code files differ. Assign one design writer or serialize patches; briefs carry IDs, paths, headings and expected deltas. Never allocate another ID to avoid a writing conflict.
+When the project has a design owner (see `v-d2-workflow:using-superpowers`), apply its shared-edit rule: tasks touching the same screen ID share a design file even if their code files differ. Assign one design writer or serialize patches; briefs carry IDs, paths, headings and expected deltas. Never allocate another ID to avoid a writing conflict.
 
 Group failures by what's broken:
 - File A tests: Tool approval flow

@@ -1,4 +1,4 @@
-# Installing Superpowers for OpenCode
+# Installing V-D2 Workflow for OpenCode
 
 ## Prerequisites
 
@@ -14,7 +14,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugin": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
 }
 ```
 
@@ -24,7 +24,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugins": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
 }
 ```
 
@@ -36,10 +36,10 @@ Restart OpenCode. V2 uses the `opencode` command; `opencode2` may be available
 as an alias. The plugin installs through OpenCode's plugin manager and
 registers all skills.
 
-Verify by asking: "Tell me about your superpowers"
+Verify by asking: "List the V-D2 Workflow skills, including qa-bug-report"
 
 OpenCode uses its own plugin install. If you also use Claude Code, Codex, or
-another harness, install Superpowers separately for each one.
+another harness, install V-D2 Workflow separately for each one.
 
 ## Migrating from the old symlink-based install
 
@@ -69,29 +69,29 @@ use skill tool to load brainstorming
 
 ## Updating
 
-OpenCode installs Superpowers through a git-backed package spec. Some OpenCode
+OpenCode installs V-D2 Workflow through a git-backed package spec. Some OpenCode
 and Bun versions pin that resolved git dependency in a lockfile or cache, so a
-restart may not pick up the newest Superpowers commit. If updates do not appear,
+restart may not pick up the newest V-D2 Workflow commit. If updates do not appear,
 clear OpenCode's package cache or reinstall the plugin.
 
-To pin a specific version, add a tag or commit to the spec (same form for the
+To follow this fork, use the main branch (same form for the
 V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git#v7.1.0"]
+  "plugin": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git#main"]
 }
 ```
 
-On V2, pin `v6.4.1` or later; `v6.3.0` and earlier releases load only on V1.
+For a reproducible install replace `main` with a commit SHA from this fork that includes the new package name.
 
 ## Troubleshooting
 
 ### Plugin not loading
 
-1. Check logs. V1: `opencode run --print-logs "hello" 2>&1 | grep -i superpowers`.
+1. Check logs. V1: `opencode run --print-logs "hello" 2>&1 | grep -i v-d2-workflow`.
    V2 loads plugins in the background server, so add `--standalone`:
-   `opencode run --standalone --print-logs "hello" 2>&1 | grep -i superpowers`,
+   `opencode run --standalone --print-logs "hello" 2>&1 | grep -i v-d2-workflow`,
    or inspect `~/.local/share/opencode/log/opencode.log` filtering for `role=server`.
 2. Verify the plugin line in your `opencode.json`
 3. Make sure you're running a recent version of OpenCode
@@ -105,7 +105,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/obra/superpowers.git --prefix "$HOME\.config\opencode"
+npm install v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -116,7 +116,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\v-d2-workflow"]
 }
 ```
 
@@ -124,7 +124,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\v-d2-workflow"]
 }
 ```
 
@@ -162,5 +162,5 @@ Skills speak in actions ("create a todo", "dispatch a subagent", "read a file").
 
 ## Getting Help
 
-- Report issues: https://github.com/obra/superpowers/issues
-- Full documentation: https://github.com/obra/superpowers/blob/main/docs/README.opencode.md
+- Report issues: https://github.com/vnext-vietlq/v-d2-workflow/issues
+- Full documentation: https://github.com/vnext-vietlq/v-d2-workflow/blob/main/docs/README.opencode.md

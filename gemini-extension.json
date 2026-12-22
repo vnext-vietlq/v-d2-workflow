@@ -1,6 +1,6 @@
 {
-  "name": "superpowers",
-  "description": "Core skills library: TDD, debugging, collaboration patterns, and proven techniques",
-  "version": "7.1.0",
+  "name": "v-d2-workflow",
+  "description": "V-D2 Workflow: screen and API design, QA, GitLab and VGate workflows built on Superpowers.",
+  "version": "7.1.0-custom.1",
   "contextFileName": "GEMINI.md"
 }

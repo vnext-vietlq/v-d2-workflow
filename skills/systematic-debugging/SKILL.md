@@ -51,7 +51,7 @@ You MUST complete each phase before proceeding to the next.
 
 ### Phase 1: Root Cause Investigation
 
-When the project has a design owner (see `superpowers:using-superpowers`) and the bug is in screen or common behavior, run its before-code design discovery and compare the baseline with approved requirements and observed code. Record affected business sections and consumers. A bug is an observed discrepancy; never change the expected design to make faulty code correct.
+When the project has a design owner (see `v-d2-workflow:using-superpowers`) and the bug is in screen or common behavior, run its before-code design discovery and compare the baseline with approved requirements and observed code. Record affected business sections and consumers. A bug is an observed discrepancy; never change the expected design to make faulty code correct.
 
 **BEFORE attempting ANY fix:**
 
@@ -180,7 +180,7 @@ When the project has a design owner (see `superpowers:using-superpowers`) and th
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
+   - Use the `v-d2-workflow:test-driven-development` skill for writing proper failing tests
 
 2. **Implement Single Fix**
    - Address the root cause identified
@@ -193,7 +193,7 @@ When the project has a design owner (see `superpowers:using-superpowers`) and th
    - No other tests broken?
    - Issue actually resolved?
    - When the bug touches a screen, or common code with a screen consumer, and the project has a design owner: run its after-code doc-sync on final source and affected screens, including images; report its completion status.
-   - Use the `superpowers:verification-before-completion` skill before claiming success
+   - Use the `v-d2-workflow:verification-before-completion` skill before claiming success
 
 4. **If Fix Doesn't Work**
    - STOP

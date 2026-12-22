@@ -424,7 +424,7 @@ PLAN
     cat > "$repo/plan-preamble.md" <<'PLAN'
 # Widget Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use v-d2-workflow:subagent-driven-development (recommended) or v-d2-workflow:executing-plans to implement this plan task-by-task.
 > Continuation line of worker blockquote.
 
 **Goal:** Build widget
@@ -495,7 +495,7 @@ PLAN
     fi
 
     cat > "$repo/plan-only-worker-quote.md" <<'PLAN'
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development
+> **For agentic workers:** REQUIRED SUB-SKILL: Use v-d2-workflow:subagent-driven-development
 
 ### Task 1: Starts clean
 
@@ -618,7 +618,7 @@ PLAN
     cat > "$repo/plan-fences-final.md" <<'PLAN'
 # Fences Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development
+> **For agentic workers:** REQUIRED SUB-SKILL: Use v-d2-workflow:subagent-driven-development
 
 **Goal:** Test fences and boundaries
 
@@ -733,7 +733,7 @@ PLAN
     fi
 
     # CRLF plan extracts cleanly without \r
-    printf '# CRLF Plan\r\n\r\n> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development\r\n\r\n**Goal:** CRLF test\r\n\r\n### Task 1: CRLF one\r\n\r\n```sh\r\necho one\r\n```\r\n\r\nCRLF-1\r\n\r\n### Task 2: CRLF two\r\n\r\nCRLF-2\r\n\r\n## Execution Handoff\r\n\r\nCRLF-HANDOFF\r\n' > "$repo/plan-crlf.md"
+    printf '# CRLF Plan\r\n\r\n> **For agentic workers:** REQUIRED SUB-SKILL: Use v-d2-workflow:subagent-driven-development\r\n\r\n**Goal:** CRLF test\r\n\r\n### Task 1: CRLF one\r\n\r\n```sh\r\necho one\r\n```\r\n\r\nCRLF-1\r\n\r\n### Task 2: CRLF two\r\n\r\nCRLF-2\r\n\r\n## Execution Handoff\r\n\r\nCRLF-HANDOFF\r\n' > "$repo/plan-crlf.md"
     local crlf1="$TEST_ROOT/crlf-1.md" crlf2="$TEST_ROOT/crlf-2.md"
     rc=0
     (cd "$repo" && "$SDD_SCRIPTS/task-brief" plan-crlf.md 1 "$crlf1" >/dev/null 2>&1) || rc=$?

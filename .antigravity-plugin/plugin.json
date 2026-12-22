@@ -1,8 +1,8 @@
 {
-  "name": "superpowers",
-  "displayName": "Superpowers",
-  "version": "7.1.0",
-  "description": "Make your coding agent a better engineer",
+  "name": "v-d2-workflow",
+  "displayName": "V-D2 Workflow",
+  "version": "7.1.0-custom.1",
+  "description": "V-D2 Workflow: screen and API design, QA, GitLab and VGate workflows built on Superpowers.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
     "I've got an idea for something I'd like to build",
@@ -21,7 +21,7 @@
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/vnext-vietlq/v-d2-workflow",
+  "repository": "https://github.com/vnext-vietlq/v-d2-workflow",
   "license": "MIT"
 }

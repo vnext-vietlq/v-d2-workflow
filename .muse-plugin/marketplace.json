@@ -1,15 +1,14 @@
 {
-  "name": "superpowers-dev",
-  "description": "Development marketplace for Superpowers core skills library",
+  "name": "vnext",
+  "description": "VNEXT plugin marketplace",
   "owner": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "vnext-vietlq"
   },
   "plugins": [
     {
-      "name": "superpowers",
-      "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
-      "version": "7.1.0",
+      "name": "v-d2-workflow",
+      "description": "V-D2 Workflow: screen and API design, QA, GitLab and VGate workflows built on Superpowers.",
+      "version": "7.1.0-custom.1",
       "source": "./",
       "author": {
         "name": "Jesse Vincent",

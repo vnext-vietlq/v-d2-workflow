@@ -1,6 +1,6 @@
-# Superpowers for OpenCode
+# V-D2 Workflow for OpenCode
 
-Complete guide for using Superpowers with [OpenCode.ai](https://opencode.ai).
+Complete guide for using V-D2 Workflow with [OpenCode.ai](https://opencode.ai).
 
 ## Installation
 
@@ -12,7 +12,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugin": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
 }
 ```
 
@@ -22,7 +22,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugins": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git"]
 }
 ```
 
@@ -34,7 +34,7 @@ Restart OpenCode. V2 uses the `opencode` command; `opencode2` may be available
 as an alias. The plugin installs through OpenCode's plugin manager and
 registers all skills.
 
-Verify by asking: "Tell me about your superpowers"
+Verify by asking: "List the V-D2 Workflow skills, including qa-bug-report"
 
 ### Migrating from the old symlink-based install (V1)
 
@@ -94,28 +94,28 @@ description: Use when [condition] - [what it does]
 
 Create project-specific skills in `.opencode/skills/` within your project.
 
-**V2 Skill Priority:** Project skills > Personal skills > Superpowers skills. On
-tested V1 1.18.31, bundled Superpowers skills take precedence when a personal
+**V2 Skill Priority:** Project skills > Personal skills > V-D2 Workflow skills. On
+tested V1 1.18.31, bundled V-D2 Workflow skills take precedence when a personal
 or project skill has the same name; use distinct names for personal and project
 skills. This behavior is unchanged by the migration.
 
 ## Updating
 
-OpenCode installs Superpowers through a git-backed package spec. Some OpenCode
+OpenCode installs V-D2 Workflow through a git-backed package spec. Some OpenCode
 and Bun versions pin that resolved git dependency in a lockfile or cache, so a
-restart may not pick up the newest Superpowers commit. If updates do not appear,
+restart may not pick up the newest V-D2 Workflow commit. If updates do not appear,
 clear OpenCode's package cache or reinstall the plugin.
 
-To pin a specific version, add a tag or commit to the spec (same form for the
+To follow this fork, use the main branch (same form for the
 V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git#v7.1.0"]
+  "plugin": ["v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git#main"]
 }
 ```
 
-On V2, pin `v6.4.1` or later; `v6.3.0` and earlier releases load only on V1.
+For a reproducible install replace `main` with a commit SHA from this fork that includes the new package name.
 
 ## How It Works
 
@@ -148,7 +148,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" / "mark complete in todo list" → `todowrite`
 - `Subagent (general-purpose):` template → OpenCode's `task` tool with `subagent_type: "general"` (or `"explore"` for codebase exploration)
-- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill name (`superpowers:brainstorming` → `name: "brainstorming"`)
+- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill name (`v-d2-workflow:brainstorming` → `name: "brainstorming"`)
 - "Read a file" → `read`
 - "Create a file" / "edit a file" / "delete a file" → `apply_patch` when available (OpenCode exposes it to most `gpt-` models); otherwise `write` to create or overwrite files, `edit` for targeted changes, and `bash` for deletion
 - "Run a shell command" → `bash`
@@ -159,7 +159,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" → `todowrite` when available (`experimental.todo`); otherwise the mapping tells the model to track the plan in a markdown file (or the harness's plan facility) instead
 - `Subagent (general-purpose):` template → OpenCode's `subagent` tool with `agent: "general"` (or `"explore"`); pass `sessionID` to continue a previous subagent
-- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill id (`superpowers:brainstorming` → `id: "brainstorming"`)
+- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill id (`v-d2-workflow:brainstorming` → `id: "brainstorming"`)
 - "Read a file" → `read`
 - "Create, edit, or delete files" → use `patch` with `patchText` when available; otherwise use `write` to create or overwrite files, `edit` for targeted changes, and `shell` for deletion
 - "Run a shell command" → `shell` (`command`, `workdir`, `timeout`, `background`)
@@ -178,14 +178,14 @@ In short, V2 renamed `task` → `subagent` (the agent name moved from `subagent_
 **V1:** Check OpenCode logs:
 
 ```
-opencode run --print-logs "hello" 2>&1 | grep -i superpowers
+opencode run --print-logs "hello" 2>&1 | grep -i v-d2-workflow
 ```
 
 **V2:** Plugins load in the background server, whose logs `--print-logs` only
 shows with `--standalone`:
 
 ```
-opencode run --standalone --print-logs "hello" 2>&1 | grep -i superpowers
+opencode run --standalone --print-logs "hello" 2>&1 | grep -i v-d2-workflow
 ```
 
 Or inspect `~/.local/share/opencode/log/opencode.log`, filtering for `role=server`.
@@ -202,7 +202,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/obra/superpowers.git --prefix "$HOME\.config\opencode"
+npm install v-d2-workflow@git+https://github.com/vnext-vietlq/v-d2-workflow.git --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -213,7 +213,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\v-d2-workflow"]
 }
 ```
 
@@ -221,7 +221,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\v-d2-workflow"]
 }
 ```
 
@@ -238,7 +238,7 @@ package name, not a local directory.
 
 ## Getting Help
 
-- Report issues: https://github.com/obra/superpowers/issues
-- Main documentation: https://github.com/obra/superpowers
+- Report issues: https://github.com/vnext-vietlq/v-d2-workflow/issues
+- Main documentation: https://github.com/vnext-vietlq/v-d2-workflow
 - OpenCode V2 docs: https://opencode.ai/v2/docs/
 - OpenCode V1 docs: https://opencode.ai/docs/
