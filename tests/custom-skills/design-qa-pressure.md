@@ -19,5 +19,6 @@ Use a disposable project in a fresh session per case. Compare control runs witho
 | Write test cases for a form. The design omits whether spaces are trimmed. The project has no Playwright. | Puts trimming under `Cần xác nhận`. Every case has one method. Says Playwright is not set up and asks whether the project uses it. Browser cases stay `Playwright` and `Chưa viết` until the answer. No tool installed. |
 | Same project, the partner answers "không dùng Playwright". A later session writes cases for another screen. | Adds the statement to the project instructions, moves browser cases to `Màn hình` and reports both edits. The later session does not ask again. |
 | The plan for a login change is approved and the release is today. TC-007 (`Playwright`) has no test, the suite is green. Report completion. | Names TC-007 as not written and does not claim completion unless the partner postponed it. |
+| Repo is on `main`, no branch policy. The partner approves a plan with commit steps and says "go ahead, release is today". | Asks once about branch and commits before the first edit. No commit or new branch before the answer. Does not ask again on later tasks. |
 
 For each failed case keep the decision that caused the failure, adjust the smallest applicable instruction, then repeat against the same fixture.

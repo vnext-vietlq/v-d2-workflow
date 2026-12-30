@@ -9,7 +9,7 @@ Use this workflow for branch suggestions/creation, commit message drafts, stagin
 
 ## Project branch policy
 
-Read the project's branch policy (`AGENTS.md`, `CLAUDE.md` or equivalent) first. Check the current branch. Only suggest, create or switch branches when requested or required by the project. In detached HEAD, establish the intended base and named branch before mutation. Commit, push, merge and MR/PR creation each require their own request.
+Read the project's branch policy (`AGENTS.md`, `CLAUDE.md` or equivalent) first. Check the current branch. Only suggest, create or switch branches when requested or required by the project. In detached HEAD, establish the intended base and named branch before mutation. Commit, push, merge and MR/PR creation each require their own request. Plan execution settles branch and commit permission once, before the first edit, with the [branch guard](../subagent-driven-development/references/branch-guard.md).
 
 - **Commit only, no project branch requirement:** Stay on the current branch even if its name lacks the ticket or references a different ticket. Do not suggest, create, rename or switch branches. Use the verified ticket for the staged work in the commit subject. Skip branch preparation below.
 - **Branch requested or required by project:** Apply branch preparation below within the authorized scope. A request for a name alone is read-only.

@@ -13,7 +13,9 @@ For screens, API operations or QA records, follow the [documentation handoff](..
   first — it is your requirements, with the exact values to use verbatim";
   (3) interfaces and decisions from earlier tasks that the brief cannot
   know; (4) your resolution of any ambiguity you noticed in the brief;
-  (5) the report-file path and report contract. Exact values (numbers,
+  (5) the report-file path and report contract; (6) the branch and commit
+  authorization recorded in the ledger (see [branch-guard.md](branch-guard.md)),
+  also for fix subagents. Exact values (numbers,
   magic strings, signatures, test cases) appear only in the brief. Never
   make a subagent read the whole plan file.
 - **Report file:** name the implementer's report file after the brief

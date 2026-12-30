@@ -109,11 +109,10 @@ digraph process {
 
 ## Setup
 
-Work in the current checkout on the current branch, following the
-project's branch policy (v-d2-workflow:using-git-branches). Use another
-branch, or an isolated worktree (v-d2-workflow:using-git-worktrees), only
-when your human partner or the project's instructions ask for one, and ask
-before creating either.
+**Before the first edit, follow the
+[branch guard](../subagent-driven-development/references/branch-guard.md).**
+On `main` or `master` it asks where the work goes and whether you may commit.
+Otherwise use the current checkout and branch. Use a worktree only on request.
 
 Conversation memory does not survive compaction. An inline executor that
 loses its place re-implements tasks whose commits already exist — the same
