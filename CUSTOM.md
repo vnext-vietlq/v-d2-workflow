@@ -22,7 +22,7 @@ Giải quyết xung đột nếu có, tăng `version` trong `.claude-plugin/plug
 
 ## Tùy chỉnh so với upstream
 
-- **Skill thêm mới:** `using-git-branches` (branch, commit, ticket Backlog/VGate, tác giả là Git user), `gitlab-workflow` (MR, review, comment qua `forge.py`), `vgate-workflow` (ticket Redmine).
+- **Skill thêm mới:** `testcase-design` (test case dạng Markdown, chọn UT, Playwright hoặc test trên màn hình), `using-git-branches` (branch, commit, ticket Backlog/VGate, tác giả là Git user), `gitlab-workflow` (MR, review, comment qua `forge.py`), `vgate-workflow` (ticket Redmine).
 - **Theo từng project:** chính sách branch, nơi lưu plan/spec và lệnh kiểm tra lấy từ `AGENTS.md`/`CLAUDE.md` của project. Mặc định làm trên branch hiện tại; chỉ tạo branch hoặc worktree khi được yêu cầu.
 - **Design owner và skill domain:** nếu project có skill design (ví dụ `fe-project-conventions` với `references/detail-design.md`), các bước discovery/doc-sync được bật; nếu có `fe-*`/`be-*`, `fe-quality-gate`/`be-quality-gate` thì dùng chúng. Định nghĩa ở `skills/using-superpowers/SKILL.md`.
 - **Review:** `requesting-code-review` và `receiving-code-review` dùng luồng GitLab, `findings-contract`, `domain-review` (quy trình 6 bước). `code-reviewer.md` giữ bản upstream cho review cuối của plan; review chỉ đọc dùng `read-only-reviewer.md`.
@@ -33,6 +33,7 @@ Giải quyết xung đột nếu có, tăng `version` trong `.claude-plugin/plug
 | --- | --- | --- |
 | [screen-design](skills/screen-design/SKILL.md) | Viết thiết kế màn hình đăng nhập từ code hiện tại | `docs/specs/screens/` |
 | [api-design](skills/api-design/SKILL.md) | So sánh thiết kế API tạo dự án với OpenAPI | `docs/specs/apis/` |
+| [testcase-design](skills/testcase-design/SKILL.md) | Viết test case cho màn hình đăng nhập, phân loại UT, Playwright và màn hình | `docs/specs/testcases/` |
 | [qa-bug-report](skills/qa-bug-report/SKILL.md) | Ghi nhận lỗi và bằng chứng trong đợt kiểm thử này | `QA/` |
 
 Ưu tiên quy ước và template có sẵn của dự án. Xem [quy trình phối hợp](skills/using-superpowers/references/documentation.md) để biết khi nào cần đối chiếu tài liệu với code và khi nào chỉ đọc. Ví dụ chạy từ thư mục Superpowers bằng PowerShell, thay đường dẫn dự án và contract theo thực tế.
@@ -41,6 +42,7 @@ Giải quyết xung đột nếu có, tăng `version` trong `.claude-plugin/plug
 $project = 'D:/VNEXT/auto-cad'
 python -B skills/screen-design/scripts/validate_screen.py "$project/docs/specs/screens"
 python -B skills/api-design/scripts/validate_api.py "$project/docs/specs/apis" --contract "$project/apps/api/openapi.yaml"
+python -B skills/testcase-design/scripts/validate_testcases.py $project "$project/docs/specs/testcases"
 python -B skills/qa-bug-report/scripts/validate_qa.py "$project/QA"
 python -B skills/using-superpowers/scripts/check_doc_links.py $project "$project/docs/specs"
 ```

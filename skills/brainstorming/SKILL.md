@@ -11,8 +11,10 @@ skill is for finding out what they actually want, and why, before
 anything gets built.
 
 For screens, APIs and QA defects follow [design discovery](../using-superpowers/references/design-discovery.md)
-before asking questions or proposing changes. Use `screen-design`, `api-design`
-and `qa-bug-report` only where relevant. A regression with settled expected
+before asking questions or proposing changes. Use `screen-design`, `api-design`,
+`testcase-design` and `qa-bug-report` only where relevant. Existing test
+cases show approved behavior. For a small change without a plan, update the
+cases it affects. A regression with settled expected
 behavior goes straight to `systematic-debugging`. Return here only for a
 product or design decision. Project discovery and final sync still apply
 to small changes and shared consumers.

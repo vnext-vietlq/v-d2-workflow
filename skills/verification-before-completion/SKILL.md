@@ -5,7 +5,7 @@ description: Use when about to claim work is complete, fixed, or passing, before
 
 # Verification Before Completion
 
-For impacted API or QA work apply the [documentation handoff](../using-superpowers/references/documentation.md). Report contract gaps and pending retests separately from passing developer checks.
+For impacted API, test case or QA work apply the [documentation handoff](../using-superpowers/references/documentation.md). Report contract gaps and pending retests separately from passing developer checks.
 
 ## Overview
 
@@ -24,6 +24,8 @@ If you haven't run the verification command in this message, you cannot claim it
 ## The Gate Function
 
 When the project has a design owner (see `v-d2-workflow:using-superpowers`) and the work touches screens or common code with screen consumers, first evaluate the owner's design completion contract against final source, including feedback fixes. Report IDs, files and headings patched or checked with no change (with reasons), consumer coverage and design image status. Keep structural checks distinct from semantic requirement/code/design review; no command or prose-matching test alone proves that consistency. Missing or stale affected design, or an unresolved core discrepancy, prevents a completion claim.
+
+When the work changes screen or API behavior and a test case file covers it or the plan requires one, run the `v-d2-workflow:testcase-design` validator against final source. Validator errors, or a case in scope still `Chưa viết` that your human partner has not postponed, prevent a completion claim. Always end the report with its written-test reminder.
 
 Choose verification commands with the project's quality gate skills for the touched files (for example `fe-quality-gate` for frontend, `be-quality-gate` for backend); without them, use the commands in the project's instructions.
 
@@ -52,6 +54,7 @@ Skip any step = lying, not verifying
 | Regression test works | Red-green cycle verified | Test passes once |
 | Agent completed | VCS diff shows changes | Agent reports "success" |
 | Requirements met | Line-by-line checklist | Tests passing |
+| Test cases covered | Validator exit 0, plus each case in scope linked to a written, passing test | Suite is green, cases listed in a plan |
 | Design synced | Design owner status with final snapshot, sections, consumers and image evidence | Regex/resource tests, old sync before feedback, date-only diff |
 
 ## Red Flags - STOP

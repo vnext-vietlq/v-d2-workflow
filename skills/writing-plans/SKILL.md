@@ -5,7 +5,7 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 # Writing Plans
 
-Link affected SCREEN-IDs, operationIds and local BUG-IDs in relevant tasks. Include consumer checks, documentation ownership and any separate QA retest.
+Link affected SCREEN-IDs, operationIds, TC-IDs and local BUG-IDs in relevant tasks. Include consumer checks, documentation ownership and any separate QA retest.
 
 ## Overview
 
@@ -23,6 +23,10 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 Search existing plans and task lists for the same scope before creating a new plan. Reuse them and keep their separate or embedded checklist convention. When the project has a design owner (see `v-d2-workflow:using-superpowers`) and the work touches screens or common code, run its design discovery, read the canonical designs and record section deltas. Do not require a second spec when this plan contains the approved requirements; screen designs remain durable baselines.
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+
+## Test Cases First
+
+When the work changes screen or API behavior, invoke `v-d2-workflow:testcase-design` before defining tasks. Create or update the test case file from the approved design, choose the method of each case and settle whether the project uses Playwright. Then assign every affected `UT` and `Playwright` case that is `Chưa viết` to the task that owns the code. That task writes the test and records its path. `Màn hình` cases go in the plan header for testing after review.
 
 ## File Structure
 
@@ -74,6 +78,8 @@ argues from the spec, so the spec travels with it; executors read both]
 
 **Affected screens:** [Only with a project design owner: screen ID, canonical design link, business headings and delta; include indirect common consumers, or evidence that none apply]
 
+**Test cases:** [Test case file link with the TC-IDs added, changed or retired, then the `Màn hình` TC-IDs to test after review. `none — <reason>` when no screen or API behavior changes]
+
 ## Global Constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,
@@ -104,6 +110,8 @@ For each task, load the project's testing companion for the touched area before 
 ### Task N: [Component Name]
 
 **Affected screens:** [Only with a project design owner: IDs, design links, headings; exact API mapping, action or frontend validation delta where relevant]
+
+**Test cases:** [TC-IDs this task writes, each with method, test file and the case's expected result, for example `LOGIN TC-004 (UT) → tests/login.test.ts: 7 characters shows the length error`; `none` when the task owns no case]
 
 **Files:**
 - Create: `exact/path/to/file.py`
@@ -185,7 +193,9 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
 
-**5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
+**5. Test cases:** Is every affected `UT` and `Playwright` case that is `Chưa viết` in exactly one task, and is every `Màn hình` case in the header? A case without a task is a gap.
+
+**6. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
 
