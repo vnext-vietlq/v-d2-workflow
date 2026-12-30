@@ -85,6 +85,10 @@ Subagent (general-purpose):
     - Edge cases covered?
     - Integration tests where they matter?
     - All tests passing?
+    - If the plan names a test case file: does every `UT` and `Playwright` case
+      in scope have a test that asserts its expected result? Was any expectation
+      changed to match the code instead of an approved requirement? List cases
+      still `Chưa viết`.
 
     **Production readiness:**
     - Migration strategy if schema changed?

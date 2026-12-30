@@ -117,6 +117,10 @@ Subagent (general-purpose):
     touches is a Missing finding, no matter how clean the rest of the
     batch looks.
 
+    If the brief lists test cases (TC-IDs), check each one against the diff: its
+    test exists and asserts the expected result in the brief. A missing test, or
+    a test or expectation weakened to match the code, is an Important finding.
+
     If a requirement cannot be verified from this diff alone (it lives in
     unchanged code or spans tasks), report it as a ⚠️ item instead of
     broadening your search.

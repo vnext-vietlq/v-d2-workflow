@@ -231,6 +231,7 @@ in this session — not inferred from the diff looking right:
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 - With a project design owner and a screen or common-consumer task: its
   after-code doc-sync ran on final source and its status is in the ledger.
+- Every TC-ID in the brief has a passing test, linked in its test case row.
 
 **REQUIRED SUB-SKILL:** v-d2-workflow:verification-before-completion governs
 the claim. If any item is missing, the task is not complete: finish it.

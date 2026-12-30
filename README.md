@@ -1,8 +1,8 @@
 # V-D2 Workflow
 
-Bộ **21 kỹ năng** hỗ trợ lập trình với AI, phát triển từ [obra/superpowers](https://github.com/obra/superpowers). Bản tùy chỉnh này bổ sung thiết kế màn hình, thiết kế API, quản lý lỗi QA, Git, GitLab và VGate. Mã nguồn bản dùng chung nằm trên [nhánh main](https://github.com/vnext-vietlq/v-d2-workflow/tree/main).
+Bộ **22 kỹ năng** hỗ trợ lập trình với AI, phát triển từ [obra/superpowers](https://github.com/obra/superpowers). Bản tùy chỉnh này bổ sung thiết kế màn hình, thiết kế API, viết test case, quản lý lỗi QA, Git, GitLab và VGate. Mã nguồn bản dùng chung nằm trên [nhánh main](https://github.com/vnext-vietlq/v-d2-workflow/tree/main).
 
-**Mới bắt đầu?** [Cài đặt](#cài-đặt) theo công cụ bạn dùng, [kiểm tra kết quả](#kiểm-tra-sau-khi-cài), rồi thử [làm một tính năng từ đầu đến cuối](#làm-một-tính-năng-từ-đầu-đến-cuối). Nếu đã cài, bạn có thể [tra cứu 21 kỹ năng](#tra-cứu-21-kỹ-năng) hoặc xem [cách ghi nhận lỗi](#ghi-nhận-và-kiểm-thử-lại-lỗi).
+**Mới bắt đầu?** [Cài đặt](#cài-đặt) theo công cụ bạn dùng, [kiểm tra kết quả](#kiểm-tra-sau-khi-cài), rồi thử [làm một tính năng từ đầu đến cuối](#làm-một-tính-năng-từ-đầu-đến-cuối). Nếu đã cài, bạn có thể [tra cứu 22 kỹ năng](#tra-cứu-22-kỹ-năng) hoặc xem [cách ghi nhận lỗi](#ghi-nhận-và-kiểm-thử-lại-lỗi).
 
 Mỗi kỹ năng (skill) là một bộ hướng dẫn để AI thực hiện một loại công việc. Nếu dùng cùng một mô hình AI qua nhiều công cụ, hãy cấu hình từng công cụ riêng. Để có đủ 6 kỹ năng tùy chỉnh, kiểm tra nguồn `vnext-vietlq/v-d2-workflow` trước khi cài.
 
@@ -138,7 +138,7 @@ Nếu công cụ đọc `AGENTS.md`, có thể bổ sung đoạn sau vào hướ
 
 ```markdown
 Khi bắt đầu công việc, đọc kỹ năng using-superpowers và chọn kỹ năng liên quan.
-Dùng screen-design cho màn hình, api-design cho từng API và qa-bug-report để ghi nhận lỗi.
+Dùng screen-design cho màn hình, api-design cho từng API, testcase-design để viết test case và qa-bug-report để ghi nhận lỗi.
 Ưu tiên quy ước và mẫu có sẵn của dự án. Khi chỉ rà soát, giữ nguyên tệp.
 ```
 
@@ -267,6 +267,26 @@ AI ưu tiên vị trí, ngôn ngữ và mẫu có sẵn của dự án. Có th�
 
 > Dùng `api-design` để đối chiếu API đăng nhập với OpenAPI và mã xử lý. Tại mục 9, ghi mã lỗi, khóa thông báo, nội dung tiếng Việt và nơi hiển thị. Phân biệt dữ liệu máy chủ trả về với thông báo do ứng dụng tự dịch. Chưa rõ thì ghi câu hỏi, không tự đặt khóa.
 
+### Viết và cập nhật test case
+
+[Test case](skills/testcase-design/assets/testcase-template.md) là tệp Markdown, mặc định nằm ở `docs/specs/testcases/<SCREEN-ID>.md`. AI dựa vào thiết kế và [bộ quan điểm test](skills/testcase-design/references/viewpoints.md), rồi chọn một cách test cho từng trường hợp.
+
+| Cách test | Dùng cho |
+| --- | --- |
+| `UT` | Kiểm tra dữ liệu, giá trị biên, tính toán, điều kiện khóa nút và phân quyền |
+| `Playwright` | Luồng chính, chuyển màn, tải lại trang, lỗi API, bấm đúp |
+| `Màn hình` | So với Figma, bộ gõ tiếng Việt, dán từ Excel, môi trường thật |
+
+> Dùng `testcase-design` để viết test case cho màn hình đăng nhập theo thiết kế đã duyệt. Phân loại UT, Playwright và test trên màn hình. Điểm nào thiết kế chưa ghi thì đưa vào mục Cần xác nhận.
+
+> Mật khẩu tối thiểu đổi từ 8 thành 10 ký tự. Cập nhật thiết kế và các test case bị ảnh hưởng. Giữ nguyên kết quả của những trường hợp khác.
+
+Test case bắt buộc với công việc có kế hoạch làm đổi hành vi màn hình hoặc API. Cuối mỗi báo cáo, AI liệt kê các case `UT` và `Playwright` còn **Chưa viết** test và các case chưa kiểm tra trên màn hình.
+
+Nếu dự án chưa cài Playwright, AI sẽ hỏi. Khi bạn trả lời dự án không dùng, AI ghi điều đó vào `AGENTS.md` hoặc `CLAUDE.md` của dự án, chuyển các case liên quan sang `Màn hình` và không hỏi lại.
+
+Khi sửa mã, AI đối chiếu lại test case theo yêu cầu đã duyệt. Nếu mã chạy khác thiết kế, đó là lỗi cần báo, không sửa test case cho khớp với mã.
+
 ### Ghi nhận và kiểm thử lại lỗi
 
 Ví dụ dưới đây dùng mã giả định `BUG-012`. Khi tạo báo cáo mới, để AI tìm lỗi trùng và cấp mã còn trống. Mặc định [bảng tổng hợp](skills/qa-bug-report/assets/bug-report-template.md) nằm ở `QA/bug-report.md`, [hồ sơ chi tiết](skills/qa-bug-report/assets/bug-detail-template.md) nằm ở `QA/BUG-012/README.md` và ảnh nằm trong thư mục `images/` bên cạnh.
@@ -304,7 +324,7 @@ Thay các mã và tên nhánh minh họa bằng giá trị thật. Xem [cấu h�
 
 Mã `BUG-012` trong dự án và số phiếu VGate là hai định danh độc lập. Kỹ năng `gitlab-workflow` dành cho GitLab. Yêu cầu hợp nhất trên GitLab thường viết tắt là MR, trên GitHub là PR.
 
-### Tra cứu 21 kỹ năng
+### Tra cứu 22 kỹ năng
 
 | Kỹ năng | Khi nào dùng |
 | --- | --- |
@@ -312,6 +332,7 @@ Mã `BUG-012` trong dự án và số phiếu VGate là hai định danh độc 
 | [brainstorming](skills/brainstorming/SKILL.md) | Làm rõ yêu cầu và cân nhắc các phương án |
 | [screen-design](skills/screen-design/SKILL.md) | Viết, cập nhật hoặc đối chiếu thiết kế màn hình |
 | [api-design](skills/api-design/SKILL.md) | Mô tả nghiệp vụ API và đối chiếu với đặc tả kỹ thuật |
+| [testcase-design](skills/testcase-design/SKILL.md) | Viết, cập nhật test case và chọn UT, Playwright hay test trên màn hình |
 | [writing-plans](skills/writing-plans/SKILL.md) | Chia thiết kế đã duyệt thành các bước có thể kiểm tra |
 | [executing-plans](skills/executing-plans/SKILL.md) | Thực hiện kế hoạch trong cùng phiên |
 | [subagent-driven-development](skills/subagent-driven-development/SKILL.md) | Giao từng nhiệm vụ cho trợ lý phụ và rà soát kết quả |

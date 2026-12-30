@@ -193,6 +193,7 @@ When the project has a design owner (see `v-d2-workflow:using-superpowers`) and 
    - No other tests broken?
    - Issue actually resolved?
    - When the bug touches a screen, or common code with a screen consumer, and the project has a design owner: run its after-code doc-sync on final source and affected screens, including images; report its completion status.
+   - When the bug is in screen or API behavior and a test case file exists: find the case that should have caught it, or add one with `v-d2-workflow:testcase-design`. Link the regression test, or report that its `UT` or `Playwright` test is not written yet.
    - Use the `v-d2-workflow:verification-before-completion` skill before claiming success
 
 4. **If Fix Doesn't Work**

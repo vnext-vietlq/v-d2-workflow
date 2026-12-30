@@ -216,6 +216,8 @@ Implementer subagents report one of four statuses. Handle each appropriately:
 
 With a project design owner, when the task touches a screen or common code with screen consumers, inspect the owner's doc-sync result before accepting DONE. Apply any pending delta as the designated writer and include full affected designs at the same code snapshot in the review inputs; the diff alone may omit stale main-body content. A missing or stale design blocks task completion regardless of the implementer's status.
 
+When the brief lists TC-IDs, the report must map each one to its test and result. Update those rows in the test case file as its designated writer (see v-d2-workflow:testcase-design). A listed case without a written test blocks task completion.
+
 **Any other status** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): read
 [references/handling-reports.md](references/handling-reports.md) and follow
 it, every time you get one.

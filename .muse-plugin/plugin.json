@@ -63,6 +63,10 @@
         "path": "skills/systematic-debugging/SKILL.md"
       },
       {
+        "id": "testcase-design",
+        "path": "skills/testcase-design/SKILL.md"
+      },
+      {
         "id": "test-driven-development",
         "path": "skills/test-driven-development/SKILL.md"
       },

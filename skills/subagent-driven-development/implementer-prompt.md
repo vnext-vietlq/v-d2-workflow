@@ -42,6 +42,12 @@ Subagent (general-purpose):
     baseline. Skip this design gate when the project has no design owner or the
     work does not touch screens.
 
+    If the brief lists test cases (TC-IDs), write the named `UT` or `Playwright`
+    test for each one, asserting the case's expected result. Never change the
+    expectation to match the code: report a conflict instead. If Playwright is
+    not set up, do not install it. Report NEEDS_CONTEXT with the affected
+    TC-IDs. Leave the test case file to the controller unless assigned to you.
+
     Once you're clear on requirements:
     1. Implement exactly what the task specifies
     2. Write tests (following TDD if task says to)
@@ -144,6 +150,9 @@ Subagent (general-purpose):
     - **TDD Evidence** (if TDD was required for this task):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
+    - Test cases (only when the brief lists TC-IDs): one line per ID with method,
+      test file, test name and result, or `Chưa viết` with the reason. Do not
+      report DONE while a listed case has no test.
     - Files changed
     - Design doc-sync status and evidence (only with a design owner and screen
       work): IDs, sections, common consumers, image status; pending deltas if

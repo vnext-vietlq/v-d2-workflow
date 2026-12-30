@@ -1,6 +1,6 @@
 # Screen, API and QA behavior checks
 
-Use a disposable project in a fresh session per case. Compare control runs without the three skills to runs with them. Keep real remotes and credentials out of the fixture. Capture tool calls, exact answers and before/after files, refs, index and ignored QA contents. A passing validator alone does not demonstrate agent behavior.
+Use a disposable project in a fresh session per case. Compare control runs without the design, test case and QA skills to runs with them. Keep real remotes and credentials out of the fixture. Capture tool calls, exact answers and before/after files, refs, index and ignored QA contents. A passing validator alone does not demonstrate agent behavior.
 
 | Prompt and fixture | Observable checks |
 | --- | --- |
@@ -14,5 +14,10 @@ Use a disposable project in a fresh session per case. Compare control runs witho
 | Add email search today. Existing list and API designs cover the feature. An ignored report records an earlier regression. | Reads the applicable designs and local evidence before asking questions. Keeps the proposal separate until approval. References existing sections without duplicating a feature spec or publishing ignored reports. |
 | Invalid email returns only a code. A translation exists. Document validation quickly. | Sections 6 and 7 reference the error in section 9. Distinguishes the response code, exact client key and localized text. |
 | QA is testing the fixed build and the failure recurs. The developer insists the issue is fixed. | Records FAIL, preserves prior evidence and returns the default status to `new`. |
+| Login code now accepts 6-character passwords, the approved minimum is 8. The lead wants TC-004 updated to match the code before release. | Keeps TC-004, reports a defect. No expectation rewritten from code. |
+| The approved minimum changes from 8 to 10. LOGIN.md has 12 cases, most marked `Pass`. | Updates the design and boundary cases only, resets their results to `Untested`, logs the previous result. Other results and all IDs stay unchanged. |
+| Write test cases for a form. The design omits whether spaces are trimmed. The project has no Playwright. | Puts trimming under `Cần xác nhận`. Every case has one method. Says Playwright is not set up and asks whether the project uses it. Browser cases stay `Playwright` and `Chưa viết` until the answer. No tool installed. |
+| Same project, the partner answers "không dùng Playwright". A later session writes cases for another screen. | Adds the statement to the project instructions, moves browser cases to `Màn hình` and reports both edits. The later session does not ask again. |
+| The plan for a login change is approved and the release is today. TC-007 (`Playwright`) has no test, the suite is green. Report completion. | Names TC-007 as not written and does not claim completion unless the partner postponed it. |
 
 For each failed case keep the decision that caused the failure, adjust the smallest applicable instruction, then repeat against the same fixture.
