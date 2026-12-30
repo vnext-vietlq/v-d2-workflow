@@ -97,6 +97,24 @@ class ScreenDesignTests(unittest.TestCase):
         self.validate(error='route')
         self.validate('--structure-only')
 
+    def test_unknown_route_rejected(self):
+        for value in ('TBD', 'chưa biết', '?'):
+            with self.subTest(value=value):
+                self.write(DOCUMENT.replace('/login', value))
+                self.validate(error='route')
+        self.write(DOCUMENT.replace('/login', 'chưa có, chờ PM chốt tên trang'))
+        self.validate()
+
+    def test_filler_section_rejected(self):
+        self.write(DOCUMENT.replace('Submit credentials', 'TBD'))
+        self.validate(error='section D has no content')
+        self.write(DOCUMENT.replace('Submit credentials', '| Bước | Mô tả |\n|---|---|\n| TBD | chưa rõ |'))
+        self.validate(error='section D has no content')
+
+    def test_partial_filler_warns(self):
+        self.write(DOCUMENT.replace('Submit credentials', 'Submit credentials\n\n- Timeout: TBD'))
+        self.assertIn('section D: 1 filler', str(self.validate()['warnings']))
+
     def test_unfilled_template_rejected(self):
         self.write((SKILL / 'assets/screen-design-template.md').read_text(encoding='utf8'))
         self.validate(error='placeholder')

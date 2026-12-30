@@ -1,8 +1,13 @@
 """Check the default Vietnamese QA layout. Only --reserve creates a directory."""
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'using-superpowers/scripts'))
+from doc_content import has_content
 
 ID = re.compile(r'BUG-(\d{3,})')
 IMAGE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
@@ -24,6 +29,14 @@ def reserve(folder):
             return name
         except FileExistsError:
             continue
+
+
+def is_dated(retest):
+    match = re.search(r'Ngày test lại:\*\*[ \t]*(\d{4}-\d{2}-\d{2})(?!\d)', retest)
+    try:
+        return bool(match and date.fromisoformat(match[1]))
+    except ValueError:
+        return False
 
 
 def validate(folder, errors, warnings):
@@ -91,9 +104,12 @@ def validate(folder, errors, warnings):
         retest = re.split(r'^## ', retest, maxsplit=1, flags=re.M)[0]
         outcomes = re.findall(r'Kết quả:\*\*[ \t]*\**(\w+)', retest)
         if status == 'close':
-            if not re.search(r'Ngày test lại:\*\*[ \t]*\d', retest) or outcomes != ['PASS']:
+            if not is_dated(retest) or outcomes != ['PASS']:
                 errors.append(key + ': close requires a dated PASS in the current re-test')
-            if not IMAGE.search(retest):
+            evidence = re.search(r'^- \*\*Evidence sau fix:\*\*(.*)', retest, re.M | re.S)
+            if len(row) == 6 and not (evidence and has_content(evidence[1])):
+                errors.append(key + ': close requires re-test evidence')
+            elif not IMAGE.search(retest):
                 warnings.append(key + ': verify non-image re-test evidence and coverage manually')
         elif status and ('PASS' in outcomes or ('FAIL' in outcomes and status != 'new')):
             errors.append(key + ': current re-test outcome conflicts with Status')

@@ -3,6 +3,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'using-superpowers/scripts'))
+from doc_content import has_content, is_filler, is_unknown, values
 
 
 def prose(text):
@@ -20,12 +24,14 @@ def prose(text):
 
 def has_route(section):
     """Accept an explicit field or the first value in a Markdown route table."""
-    if re.search(r'^(?:-[ \t]+)?routes?:[ \t]*\S', section, re.I | re.M):
+    field = re.search(r'^(?:-[ \t]+)?routes?:[ \t]*(\S.*)', section, re.I | re.M)
+    if field and not is_filler(field[1]):
         return True
     lines = section.splitlines()
     for index, line in enumerate(lines[:-2]):
         if re.match(r'^\|[ \t]*routes?\b', line, re.I):
-            if re.match(r'^\|[ \t]*[^\s|]', lines[index + 2]):
+            cell = re.match(r'^\|([^|]*)', lines[index + 2])
+            if cell and not is_filler(cell[1]):
                 return True
     return False
 
@@ -59,6 +65,10 @@ def validate(directory, structure_only=False):
         for key, body in sections.items():
             if not body.strip():
                 errors.append(f'{path.name}: empty section {key}')
+            elif not has_content(body):
+                errors.append(f'{path.name}: section {key} has no content')
+            elif count := sum(map(is_unknown, values(body))):
+                warnings.append(f'{path.name}: section {key}: {count} filler values to resolve or explain')
         ids = re.findall(r'^-[ \t]+SCREEN-ID:[ \t]*(.*)$', sections['A'], re.M)
         ids = [value.strip().strip('`') for value in ids]
         if ids != [path.stem]:

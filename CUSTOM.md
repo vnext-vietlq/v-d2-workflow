@@ -23,7 +23,7 @@ Giải quyết xung đột nếu có, tăng `version` trong `.claude-plugin/plug
 ## Tùy chỉnh so với upstream
 
 - **Skill thêm mới:** `testcase-design` (test case dạng Markdown, chọn UT, Playwright hoặc test trên màn hình), `using-git-branches` (branch, commit, ticket Backlog/VGate, tác giả là Git user), `gitlab-workflow` (MR, review, comment qua `forge.py`), `vgate-workflow` (ticket Redmine).
-- **Theo từng project:** chính sách branch, nơi lưu plan/spec và lệnh kiểm tra lấy từ `AGENTS.md`/`CLAUDE.md` của project. Mặc định làm trên branch hiện tại; chỉ tạo branch hoặc worktree khi được yêu cầu.
+- **Theo từng project:** chính sách branch, nơi lưu plan/spec và lệnh kiểm tra lấy từ `AGENTS.md`/`CLAUDE.md` của project. Mặc định làm trên branch hiện tại; chỉ tạo branch hoặc worktree khi được yêu cầu. Khi thực hiện plan mà đang ở `main`/`master`, agent hỏi một lần về branch và quyền commit trước khi sửa file.
 - **Design owner và skill domain:** nếu project có skill design (ví dụ `fe-project-conventions` với `references/detail-design.md`), các bước discovery/doc-sync được bật; nếu có `fe-*`/`be-*`, `fe-quality-gate`/`be-quality-gate` thì dùng chúng. Định nghĩa ở `skills/using-superpowers/SKILL.md`.
 - **Review:** `requesting-code-review` và `receiving-code-review` dùng luồng GitLab, `findings-contract`, `domain-review` (quy trình 6 bước). `code-reviewer.md` giữ bản upstream cho review cuối của plan; review chỉ đọc dùng `read-only-reviewer.md`.
 
@@ -47,7 +47,7 @@ python -B skills/qa-bug-report/scripts/validate_qa.py "$project/QA"
 python -B skills/using-superpowers/scripts/check_doc_links.py $project "$project/docs/specs"
 ```
 
-Các lệnh trên chỉ đọc. Mã thoát 1 báo lỗi kiểm tra. Đọc cả cảnh báo trong JSON. Kiểm tra OpenAPI chỉ đối chiếu định danh, hỗ trợ JSON và một phần cú pháp YAML. Với dự án chưa có contract, bỏ `--contract`. Chỉ dùng `--reserve` khi cần tạo thư mục cho bug mới.
+Các lệnh trên chỉ đọc. Mã thoát 1 báo lỗi kiểm tra. Mã thoát 0 chỉ cho biết hình thức đạt, vẫn phải đọc và đối chiếu nội dung. Đọc cả cảnh báo trong JSON. Kiểm tra OpenAPI chỉ đối chiếu định danh, hỗ trợ JSON và một phần cú pháp YAML. Với dự án chưa có contract, bỏ `--contract`. Chỉ dùng `--reserve` khi cần tạo thư mục cho bug mới.
 
 ## Kiểm thử các skill tùy chỉnh
 

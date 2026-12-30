@@ -60,7 +60,7 @@ Look for a statement in the project instructions, then for `playwright.config.*`
 | `` `path/to/file.test.ts` `` | The test that proves this case, relative to the project root |
 | `—` | `Màn hình` case |
 
-Set the path only after opening that file and finding the test for this case. End every report that creates, changes or implements test cases with this block, using the validator's `unwritten` and `screen_pending` lists:
+The test names its case, for example `test('LOGIN TC-004: 7 characters shows the length error')`, so the validator can match them. Set the path only after opening that file and checking that the test asserts the expected result: the validator sees the name, not the assertion. End every report that creates, changes or implements test cases with this block, using the validator's `unwritten` and `screen_pending` lists:
 
 ```markdown
 **Test chưa viết**

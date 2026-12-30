@@ -43,7 +43,8 @@ Subagent (general-purpose):
     work does not touch screens.
 
     If the brief lists test cases (TC-IDs), write the named `UT` or `Playwright`
-    test for each one, asserting the case's expected result. Never change the
+    test for each one, with the file's ID and TC-ID in the test name (for example
+    `LOGIN TC-004: ...`), asserting the case's expected result. Never change the
     expectation to match the code: report a conflict instead. If Playwright is
     not set up, do not install it. Report NEEDS_CONTEXT with the affected
     TC-IDs. Leave the test case file to the controller unless assigned to you.
@@ -52,11 +53,15 @@ Subagent (general-purpose):
     1. Implement exactly what the task specifies
     2. Write tests (following TDD if task says to)
     3. Verify implementation works
-    4. Commit your work
+    4. Commit your work on the branch named below, if commits are authorized
     5. Self-review (see below)
     6. Report back
 
     Work from: [directory]
+    Branch: [BRANCH from the ledger]. Commits authorized: [yes, from the ledger]
+
+    If the current branch differs, or commits are not marked authorized, do not
+    commit or switch branches. Report NEEDS_CONTEXT.
 
     **While you work:** If you encounter something unexpected or unclear, **ask questions**.
     It's always OK to pause and clarify. Don't guess or make assumptions.

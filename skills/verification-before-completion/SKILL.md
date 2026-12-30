@@ -54,7 +54,8 @@ Skip any step = lying, not verifying
 | Regression test works | Red-green cycle verified | Test passes once |
 | Agent completed | VCS diff shows changes | Agent reports "success" |
 | Requirements met | Line-by-line checklist | Tests passing |
-| Test cases covered | Validator exit 0, plus each case in scope linked to a written, passing test | Suite is green, cases listed in a plan |
+| Document complete | Each affected section read and compared with requirement and code | Validator exit 0 |
+| Test cases covered | Each case in scope has a passing test read against its expected result, and validator exit 0 | Suite is green, cases listed in a plan |
 | Design synced | Design owner status with final snapshot, sections, consumers and image evidence | Regex/resource tests, old sync before feedback, date-only diff |
 
 ## Red Flags - STOP

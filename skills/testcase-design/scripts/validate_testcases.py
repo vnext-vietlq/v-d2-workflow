@@ -3,6 +3,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'using-superpowers/scripts'))
+from doc_content import is_filler
 
 METHODS = ('UT', 'Playwright', 'Màn hình')
 RESULTS = ('Untested', 'Pass', 'Fail', 'Blocked', 'Bỏ')
@@ -43,6 +47,9 @@ def check_file(path, root, result):
             error(f'{key} invalid Kết quả')
         if outcome == 'Bỏ':
             continue
+        for column, label in ((1, 'Test case'), (5, 'Các bước'), (6, 'Kết quả mong đợi')):
+            if is_filler(row[column]):
+                error(f'{key} {label} has no content')
         counts['total'] += 1
         if method in METHODS:
             counts[method] += 1
@@ -63,6 +70,8 @@ def check_file(path, root, result):
             target = (root / auto).resolve()
             if not target.is_relative_to(root) or not target.is_file():
                 error(f'{key} test file not found: {auto}')
+            elif not re.search(rf'(?<![\w-]){re.escape(path.stem)} {key}(?!\d)', target.read_text(encoding='utf-8-sig')):
+                error(f'{key} {auto} does not name {path.stem} {key}')
     if not rows:
         error('no test cases')
     header = next((i for i, line in enumerate(lines) if cells(line)[:3] == list(METHODS)), None)
