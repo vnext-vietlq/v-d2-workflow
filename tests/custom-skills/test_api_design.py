@@ -108,6 +108,12 @@ class ApiDesign(unittest.TestCase):
         self.file.write_text(self.body.replace("## 4.", "### 4."), encoding="utf8")
         self.check(fail=True)
 
+    def test_empty_or_filler_section(self):
+        for value in ("", "TBD\n", "| Trường | Kiểu |\n|---|---|\n| TBD | TODO |\n"):
+            with self.subTest(value=value):
+                self.file.write_text(self.body.replace("## 6. Topic\nEvidence\n", "## 6. Topic\n" + value), encoding="utf8")
+                self.assertIn("section 6 has no content", str(self.check(fail=True)["errors"]))
+
     def test_duplicate_contract_id(self):
         self.check('{"paths":{"/a":{"get":{"operationId":"x"}},"/b":{"post":{"operationId":"x"}}}}', fail=True)
 

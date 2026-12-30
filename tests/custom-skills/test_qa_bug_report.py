@@ -58,7 +58,7 @@ Home
         self.save('☑ Đã fix')
         self.check()
 
-    def from_templates(self, status='new', result='', index_status=None):
+    def from_templates(self, status='new', result='', index_status=None, date='2026-01-01', evidence='Chrome 143, build 12'):
         assets = SKILLS / 'qa-bug-report/assets'
         for dest, name in [(self.index, 'bug-report'), (self.detail, 'bug-detail')]:
             text = (assets / (name + '-template.md')).read_text(encoding='utf8')
@@ -71,7 +71,8 @@ Home
                 self.assertIn('**Status:** new', text)
                 text = text.replace('**Status:** new', '**Status:** ' + status)
                 if result:
-                    text = text.replace('Ngày test lại:** —', 'Ngày test lại:** 2026-01-01')
+                    text = text.replace('Ngày test lại:** —', 'Ngày test lại:** ' + date)
+                    text = text.replace('Evidence sau fix:** —', 'Evidence sau fix:** ' + evidence)
                     text = text.replace('Kết quả:** —', 'Kết quả:** ' + result)
             dest.write_text(text, encoding='utf8')
 
@@ -91,6 +92,12 @@ Home
             with self.subTest(result=result):
                 self.from_templates('close', result)
                 self.check(result == 'PASS')
+
+    def test_close_requires_real_date_and_evidence(self):
+        for values in ({'date': '1'}, {'date': '2026-13-40'}, {'evidence': '—'}, {'evidence': 'TBD'}):
+            with self.subTest(values=values):
+                self.from_templates('close', 'PASS', **values)
+                self.check(False)
 
     def test_failed_retest_reopens(self):
         self.from_templates('testing', 'FAIL')

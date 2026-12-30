@@ -15,4 +15,6 @@ During review compare requirement, design, test cases, code and tests at the sel
 
 Review, analysis and listing stay read-only. Update existing documents only within authorized scope or applicable project sync rules. Design work alone authorizes no implementation. Creating a local report never publishes a ticket, creates an MR or authorizes Git changes. Reference a verified target in a requested MR or ticket only if recipients can access the material and disclosure is authorized.
 
+**A passing document script is not proof of content.** Scripts check layout, identity, filler and links. Before reporting a document done, read each affected section and compare its statements with the requirement, code and tests, then name what you compared. Resolve or explain every filler warning.
+
 For inline relative links and ATX headings use `python -B <skills>/using-superpowers/scripts/check_doc_links.py ROOT DIRECTORY` with absolute paths from the reviewed snapshot. The script skips network and root-relative URLs, code examples and reference-style links. Check renderer-specific anchors and excluded forms manually. A missing link is evidence to inspect, never a reason to create an empty target.

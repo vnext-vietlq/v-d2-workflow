@@ -21,7 +21,7 @@ class TestCaseDesign(unittest.TestCase):
         self.root = Path(tmp.name)
         self.folder = self.root / 'docs/specs/testcases'
         self.folder.mkdir(parents=True)
-        (self.root / 'login.test.ts').write_text('test', encoding='utf8')
+        (self.root / 'login.test.ts').write_text("test('LOGIN TC-001'); test('LOGIN TC-004')", encoding='utf8')
 
     def check(self, rows, counts, error=None):
         template = (SKILL / 'assets/testcase-template.md').read_text(encoding='utf8')
@@ -67,6 +67,15 @@ class TestCaseDesign(unittest.TestCase):
 
     def test_test_file_cannot_escape_the_project(self):
         self.check(row(auto='`../outside.test.ts`'), (1, 0, 0, 1, 0), 'test file not found')
+
+    def test_test_file_must_name_the_case(self):
+        for text in ('unrelated', "test('LOGIN TC-0011')", "test('SIGNUP TC-001')"):
+            with self.subTest(text=text):
+                (self.root / 'login.test.ts').write_text(text, encoding='utf8')
+                self.check(row(auto='`login.test.ts`', result='Pass'), (1, 0, 0, 1, 0), 'does not name LOGIN TC-001')
+
+    def test_filler_expectation(self):
+        self.check(row().replace('| Đúng |', '| TBD |'), (1, 0, 0, 1, 1), 'Kết quả mong đợi has no content')
 
     def test_unfilled_template(self):
         text = (SKILL / 'assets/testcase-template.md').read_text(encoding='utf8')

@@ -43,7 +43,8 @@ Subagent (general-purpose):
     work does not touch screens.
 
     If the brief lists test cases (TC-IDs), write the named `UT` or `Playwright`
-    test for each one, asserting the case's expected result. Never change the
+    test for each one, with the file's ID and TC-ID in the test name (for example
+    `LOGIN TC-004: ...`), asserting the case's expected result. Never change the
     expectation to match the code: report a conflict instead. If Playwright is
     not set up, do not install it. Report NEEDS_CONTEXT with the affected
     TC-IDs. Leave the test case file to the controller unless assigned to you.

@@ -3,6 +3,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "using-superpowers/scripts"))
+from doc_content import has_content, is_unknown, values
 
 METHODS = "get put post patch delete head options trace".split()
 
@@ -131,6 +135,11 @@ def inspect_doc(file, text, errors, warnings):
         sections = re.findall(r"^## +(\d+)\. +\S", text, re.M)
         if sections != [str(n) for n in range(1, 13)]:
             errors.append(f"{file}: expected sections 1–12 in order")
+        for number, body in re.findall(r"^## +(\d+)\. +\S.*((?:\n(?!## ).*)*)", text, re.M):
+            if not has_content(body):
+                errors.append(f"{file}: section {number} has no content")
+            elif count := sum(map(is_unknown, values(body))):
+                warnings.append(f"{file}: section {number}: {count} filler values to resolve or explain")
         tag = re.search(r"^\| *Tag *\|([^|\n]+)\|", text, re.M | re.I)
         if not tag or tag[1].strip(" `") != file.parent.name:
             warnings.append(f"{file}: verify tag against directory")

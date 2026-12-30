@@ -47,7 +47,7 @@ python -B skills/qa-bug-report/scripts/validate_qa.py "$project/QA"
 python -B skills/using-superpowers/scripts/check_doc_links.py $project "$project/docs/specs"
 ```
 
-Các lệnh trên chỉ đọc. Mã thoát 1 báo lỗi kiểm tra. Đọc cả cảnh báo trong JSON. Kiểm tra OpenAPI chỉ đối chiếu định danh, hỗ trợ JSON và một phần cú pháp YAML. Với dự án chưa có contract, bỏ `--contract`. Chỉ dùng `--reserve` khi cần tạo thư mục cho bug mới.
+Các lệnh trên chỉ đọc. Mã thoát 1 báo lỗi kiểm tra. Mã thoát 0 chỉ cho biết hình thức đạt, vẫn phải đọc và đối chiếu nội dung. Đọc cả cảnh báo trong JSON. Kiểm tra OpenAPI chỉ đối chiếu định danh, hỗ trợ JSON và một phần cú pháp YAML. Với dự án chưa có contract, bỏ `--contract`. Chỉ dùng `--reserve` khi cần tạo thư mục cho bug mới.
 
 ## Kiểm thử các skill tùy chỉnh
 

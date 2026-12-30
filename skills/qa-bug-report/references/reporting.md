@@ -10,7 +10,7 @@ Replace the index link marker with the allocated ID and its relative link, for e
 
 Resolve scripts relative to the installed skill. Use Python 3.10+ and absolute paths. For the default Vietnamese layout:
 
-- `python -B <skill>/scripts/validate_qa.py <QA-directory>` reads the index, folder IDs, metadata, statuses, dated PASS results and local image paths. JSON errors give exit 1. Warnings need manual review.
+- `python -B <skill>/scripts/validate_qa.py <QA-directory>` reads the index, folder IDs, metadata, statuses, PASS results with a `YYYY-MM-DD` date and evidence, and local image paths. JSON errors give exit 1. Warnings need manual review.
 - Only when creating a new report, ensure the QA directory exists and run the same command with `--reserve` once. This **creates one empty folder** by exclusive mkdir, skipping existing IDs in folders and the index. Use the returned `reserved` ID. Recover interrupted reservations by inspecting the folder, never overwriting another writer's work. Assign one index writer, reread and merge changes before saving, then validate again. Folder allocation cannot serialize index edits across clones.
 - For relative links, run `python -B <skills>/using-superpowers/scripts/check_doc_links.py <project-root> <QA-directory>`. Review custom formats manually. A structural pass cannot prove test execution.
 - Respect ignored QA folders. Never force-add evidence. Keep local references out of shared documents if recipients lack access.
